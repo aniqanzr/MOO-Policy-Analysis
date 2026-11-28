@@ -1,0 +1,61 @@
+# Stage 10. The model on fitted values. Read by src/model/coe.py.
+#
+# Every value here is one of three things, and says which: read from a fit, read from committed
+# data or a cited source, or an ASSUMPTION with a register row (A-24) that stage 14 sweeps.
+# config/placeholders.toml is stage 5 only and is not read past it.
+
+[premium]
+# Which cell of the declared grid in src/fit/premium.py sets the central front. Not a number:
+# the elasticities are re-estimated from committed data every time the model is built.
+# User's choice, 2026-11-28: the trend specification from May 2022 (A -0.412, B -0.472).
+# The same cell is used for C, D and E so every category is on one specification. S3 and the
+# interval ends are stage 14's sweep. S1 is out: wrong-signed for A (decision log, 2026-09-24).
+window = "W1"
+specification = "S2"
+
+[objectives]
+# Categories O1 and O3 sum over. The decision categories, as stage 5 read its gate: counting
+# motorcycles lets O1 fall by composition when quota moves to a cheap category, whether or not
+# any buyer pays less (F-04). All five is run as a variant and reported, not hidden.
+categories = ["A", "B", "C"]
+categories_variant = ["A", "B", "C", "D", "E"]
+
+[horizon]
+# Years over which a growth rate compounds into vehicle population for O2. ASSUMPTION, a choice
+# rather than an estimate (brief section 6). 5 is what stage 7's backtest window was declared
+# against (config/backtest.toml). Stage 14 also runs 10, the COE term.
+years = 5
+
+[bounds]
+# ASSUMPTION, register row A-24. Brief 3.1 asks for the historical envelope of growth rates.
+# The committed primary sources (Annex A footnotes, February 2018 onward) show only 0 percent
+# for A and B and 0.25 percent for C, so no envelope can be read off them. 3 percent a year is
+# kept from stage 5, where the verdict was checked not to depend on it.
+g_ab = [0.0, 0.03]
+g_c = [0.0, 0.03]
+# The injection lever's range is not here: 0 to the largest quarterly redistribution and
+# injection line Annex A prints, read from data (src/model/placeholder_objectives.py).
+
+[constraints]
+# Value judgements, kept apart from dominance (brief 3.3). A point that breaks one is
+# constraint-excluded, not dominated.
+#
+# Floor on Category C growth. Brief 3.3 asks for a floor so commercial vehicles are not
+# optimised away. The value is LTA's own stated setting, not a chosen one: every Annex A
+# footnote from February 2018 says Category C growth "will remain at 0.25% per annum"
+# (docs/break-table.md). Encoding it says: do not consider cutting commercial vehicle growth
+# below what the government has committed to. A judgement, which is why it is a constraint and
+# not a bound, and why the region below it is still sampled and shown.
+g_c_floor = 0.0025
+
+[bpr]
+# O2 is the BPR delay term at the horizon relative to today's: (x_h / x_0)^beta, x PCU-weighted
+# stock. BPR's level a = alpha k^beta cancels in the ratio, so no value for it is needed or set.
+# beta is not identified by the data (stage 9, A-09). It is an axis of the output, not a
+# parameter drawn from a range. 4 is the conventional value, US Bureau of Public Roads, Traffic
+# Assignment Manual, 1964, confirmed through secondary sources only, and it is labelled as
+# convention wherever it is used.
+beta = 4.0
+
+# Passenger car units per vehicle are read from config/congestion.toml [pcu], the same values
+# stage 9 used, so the two stages cannot drift apart. ASSUMPTION there, swept at stage 14.
