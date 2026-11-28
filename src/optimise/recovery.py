@@ -125,9 +125,11 @@ class Recovery:
         return min(s), max(s)
 
 
-def recover(result: Result, beta: float) -> Recovery:
+def recover(result: Result, beta: float, **overrides) -> Recovery:
+    """Re-score the front at this beta, and any setting that cannot change the front."""
     model = result.model
-    rescored = model.__class__(model.reference, model.settings.with_(beta=beta), model.allocation)
+    rescored = model.__class__(model.reference, model.settings.with_(beta=beta, **overrides),
+                               model.allocation)
     F = rescored.evaluate(result.front_X)
     f = rescored.evaluate(result.current_X)[0]
     Z = sx.normalise(F)
