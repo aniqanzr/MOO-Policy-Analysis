@@ -1473,3 +1473,112 @@ inside it, because it changes what O1 and O3 mean rather than an uncertain input
 
 The JSON artifacts for the frontend are written after the sweep, from the central setting, with
 the sweep's bands alongside.
+
+## 2026-11-28. Stage 14 result: the shape is not settled, the direction of the ratio is
+
+`python -m src.optimise.sensitivity`, as declared above, 64 fronts, 2,560 rows in
+`data/processed/stage14-sweep.csv`, 40 minutes. `python -m src.optimise.sensitivity --report`
+re-reads it. Tests in `tests/test_sensitivity.py` re-run two configurations against the file.
+
+**Rule 1, shape: not settled by the sweep.** Of the 48 fronts counted, 22 are under 0.10, 21 over
+0.15, and 5 between. The range is 0.028 to 0.562. By elasticity setting, median local s2/s1 at
+goods vehicle loads 1.5, 2 and 3 PCU, 5 and 10 years:
+
+| Setting | A | B | C | Counted fronts | Reading |
+|---|---|---|---|---|---|
+| W1 S2, central | -0.41 | -0.47 | -0.31 | 0.028 to 0.037 | curve in all 6 |
+| W1 S3 | -0.26 | -0.43 | -0.11 | 0.072 to 0.113 | curve in 4, between in 2 |
+| W2 S2 | -0.48 | -0.66 | -0.23 | 0.080 to 0.339 | curve in 3, surface in 2, between in 1 |
+| W2 S3 | -0.27 | -0.47 | -0.07 | 0.086 to 0.194 | curve in 3, surface in 1, between in 2 |
+| W3 S2 | -0.28 | -0.68 | -0.25 | 0.321 to 0.448 | surface in all 6 |
+| W3 S3 | -0.16 | -0.16 | -0.06 | 0.043 to 0.537 | curve in 2, surface in 4 |
+| W1 S2, interval low ends | -0.57 | -0.75 | -0.42 | 0.099 to 0.264 | curve in 1, surface in 4, between in 1 |
+| W1 S2, interval high ends | -0.25 | -0.19 | -0.20 | 0.064 to 0.562 | curve in 2, surface in 4 |
+
+The control, 1.0 PCU, not counted: 0.148 to 0.510.
+
+Read as a pattern, not as a tested mechanism. Lower goods vehicle loads give surfaces more often,
+and so do settings where A and B respond differently or Category C's elasticity is near zero.
+Under any of those, the levers add quota in different category mixes that move revenue at a given
+total quota, which is the one thing stage 5 showed the front needs to gain a dimension. At the
+central cell, A and B respond alike and the front is a curve at every load and horizon.
+
+By the declared rule the curve finding does not stand as a result of the model. It stands at the
+central setting, and the sweep cannot tell it from a surface across the fitted grid. F-08.
+
+**Rule 2, current policy: dominated in 49 of 64.** Not dominated in all six W3 S2 fronts, in five
+with the interval low ends, and in one each for W2 S3 and the interval high ends. So it is not
+called dominated.
+
+**Rule 3, the ratio.** Range of r across all 64 fronts, five offsets and 21 splits:
+
+| beta | band | central setting |
+|---|---|---|
+| 1 | 1.04 to 2.39 | 1.25 to 1.48 |
+| 2 | 1.12 to 2.98 | 1.35 to 1.60 |
+| 3 | 1.22 to 3.75 | 1.47 to 1.74 |
+| 4, convention | 1.32 to 4.74 | 1.60 to 1.89 |
+| 5 | 1.45 to 6.09 | 1.75 to 2.07 |
+| 6 | 1.60 to 7.93 | 1.92 to 2.27 |
+| 8 | 1.93 to 13.95 | 2.33 to 2.76 |
+| 10 | 2.31 to 25.80 | 2.88 to 3.40 |
+
+At every beta the whole band is above 1, so the direction is stated: under this model and min-max
+normalisation, the current policy is closest to optimal for value systems that weight congestion
+more than cost and revenue together. How much more is not pinned: at the conventional beta the
+band runs from 1.3 to 4.7, and it widens with beta. The central value is not the result.
+
+**The stage 14 gate.** "By the end of week two the headline claim is either supported or it is
+not." The headline as amended under option 3 has three parts. Findings 1 and 2 come from the fits
+and are unaffected. Finding 3, the front has no third dimension, is not supported across the
+sweep: it holds at the central elasticities and not at others the fit cannot rule out. The
+recovered ratio has a direction and no stable size. Raised to the user, not acted on: finding 3's
+wording is in brief section 0 and option 3's amendment rests on it.
+
+**JSON artifacts.** `python -m src.export.artifacts` writes seven files to `web/data/`, 630 KB in
+all, from the central setting, with the sweep's verdicts in `sensitivity.json`.
+
+## 2026-11-28. Finding 3 reworded after the sweep; option 3 kept
+
+The user's decisions on F-08. Finding 3 now reads: at the central estimates the frontier has no
+third dimension, and across the fitted range that is not settled. Changed in brief section 0 and
+section 5.3, the README and the case study, with the sweep's counts.
+
+Option 3 is kept. The alternative was to reopen it, since its premise was the curve. Not taken:
+the recovered ratio is already reported across every cost and revenue split, so it reads the same
+on a curve or a surface, and reopening a frozen item now costs more than it would change. The
+weight query still does not report a revenue weight.
+
+## 2026-11-28. The ternary map is exported as hand-written SVG for the portfolio
+
+`python -m src.export.ternary_svg` reads `web/data/` and writes five files to `exports/portfolio/`:
+a 210 by 230 tile in three forms (theme-following for inlining, light, dark) and a labelled 640 by
+600 version in light and dark for the spec sheet.
+
+No charting library. The portfolio site has none, and the triangle is plain geometry. The
+alternative, Plotly with kaleido for static export, would add a dependency, needs a decision log
+entry under CLAUDE.md, and gives markup that is hard to restyle into the site's palette.
+
+Encoding, a frontend detail and so provisional. Each grid weight vector at beta 4 is shaded by its
+winning policy's congestion on the front, in six equal steps, one hue (the site's ink mixed into
+its bench steel). Congestion is the top corner, so the map's rough bands run across the triangle.
+The current policy is drawn as a line, the stage 13 congestion weight at each of the 21 cost and
+revenue splits, not as a point: the split cannot be recovered, and a point at the best split would
+show the all-revenue corner F-07 says not to report. Every class and id is prefixed `moo-`,
+because an inlined SVG's style rules apply to the whole page.
+
+What the tile does not show: the sweep. It is the central setting only, and the gallery version
+says so.
+
+## 2026-11-28. Four gallery figures for the portfolio
+
+`python -m src.export.figures_svg`, light and dark, to `exports/portfolio/`: the front's dimension
+across the sweep, the premium elasticities with intervals, speeds against vehicles per lane-km,
+and the recovered ratio against beta. Chosen because each carries one finding or one limitation
+and is drawn from committed data. Not chosen: the Pareto cloud, which in three dimensions reads
+poorly as a static image, and the revenue reconciliation, which is one number and goes in the
+text. Same hand-written SVG as the ternary map, no charting dependency.
+
+The speeds figure leaves out 2024 and 2025, where published expressway lane-km jumps 40 percent,
+as stage 9's finding 4 does, and says so on the figure. `exports/portfolio/README.md` carries
+captions, alt text and a draft spec sheet for the site's schema.

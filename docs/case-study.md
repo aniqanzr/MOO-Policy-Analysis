@@ -17,7 +17,7 @@ Actual: four working days across 33 calendar days, to Thursday 24 September.
 | 4 September | Stage 3, revenue reconciliation, which failed. Audit of the pre-2010 bidding data. |
 | 24 September | Stage 3 follow-ups. Stage 4, deregistration series and break table. Freeze applied, retroactive to 29 August. Stage 5, which found the front is a curve on one side of unit elasticity. Premium fits, which put it on that side. Option 3 adopted. |
 | 25 September | Stage 7, accumulator backtest, which failed and was accepted as a limitation. Stage 9, congestion calibration, which found nothing to calibrate. |
-| 28 November | Stages 10 to 13. The model on fitted values, the front, the weight map, the recovered congestion weight. Stage 8 folded into stage 11; the rest of stage 6 deferred. |
+| 28 November | Stages 10 to 14. The model on fitted values, the front, the weight map, the recovered congestion weight. Stage 8 folded into stage 11; the rest of stage 6 deferred. The stage 14 sweep left the front's shape unsettled. |
 
 The freeze date passed with stage 2 not yet run and was not applied for four weeks. Findings
 from those weeks entered the build when the plan said they should not have. Applied on 24
@@ -33,9 +33,10 @@ Three. Wording and caveats as in section 0 and section 5.3 of the brief.
    exception since 2022. No change over time can be distinguished.
 2. Because of that, more quota lowers the premium and raises bid revenue together. Affordability
    and revenue are not in tension through quota. Bid revenue only.
-3. The front is a curve, road space against quota, not a surface. This was the risk stage 5 was
-   built to catch, and it caught it. Reported as a result about the policy space the published
-   levers reach.
+3. At the central estimates the front is a curve, road space against quota, not a surface. This
+   was the risk stage 5 was built to catch, and it caught it. Across the elasticities the fits
+   allow, the stage 14 sweep does not settle it: 22 of 48 fronts are curves and 21 surfaces.
+   Reworded 28 November 2026 (F-08).
 
 What it cost the project. The headline claim was that the current policy implies a recoverable
 weight on revenue. On a curve where cost and revenue move together, that weight cannot be
@@ -92,4 +93,11 @@ From the assumptions register. The full wording is there.
   so this is a function, not an estimate. Stage 13.
 - The ratio is not computed by era. Growth rates before February 2018 are not in any committed
   primary source. A-24.
+- The front is a curve at the central elasticities and not across the sweep. Of 48 counted
+  fronts, 22 are curves and 21 surfaces. Finding 3 holds at one setting the fits cannot single
+  out. F-08.
+- Across the sweep the current policy is dominated in 49 of 64 fronts, so it is not called
+  dominated.
+- The recovered ratio is above 1 at every beta and every swept setting, so congestion is weighted
+  more than cost and revenue together. Its size is not pinned: 1.3 to 4.7 at beta 4. Stage 14.
 

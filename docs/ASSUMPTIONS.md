@@ -332,6 +332,12 @@ Notes:        The rebuild replaced quota counts with policy parameters. The dang
               categories it is 0.294, a surface, by the composition effect F-04 describes. Pinned
               in `tests/test_model_front.py`. Status unchanged.
 
+              2026-11-28, stage 14. Across the declared sweep the shape is not settled: of 48
+              counted fronts, 22 are curves, 21 surfaces and 5 between. The central elasticities
+              give a curve at every load and horizon; the 2014-onward window and the interval
+              ends often give a surface. A-08 is falsified at the central setting and open across
+              the fitted grid. F-08.
+
 ### A-09. The congestion objective can be identified from available data
 Status:       falsified, 2026-09-25, stage 9, and accepted as a limitation. The published data
               do not identify the BPR exponent in any declared fit, and in the primary fits
@@ -1119,4 +1125,24 @@ Checked: the named alternative normalisation, range over the feasible cloud inst
 Cost to chase: changing the query's reading would be a further amendment to a frozen item.
            Under a day of writing; no engine change. Raised, not made.
 Decision: raised to the user, 2026-11-28. Reported as it stands until they decide.
+
+### F-08. The curve holds at the central elasticities and not across the sweep
+Found:     2026-11-28, stage 14
+Would have changed: finding 3 in brief section 0, "the frontier has no third dimension", and the
+           premise of option 3's amendment to the frozen items. By the rule declared before the
+           sweep ran, the shape is not settled: 22 of 48 counted fronts are curves and 21 are
+           surfaces. The central cell, trend specification from May 2022, gives a curve at every
+           goods vehicle load and horizon. The trend specification from 2014, first differences
+           from 2014, and the central cell's interval ends give surfaces at most loads. The
+           elasticity estimates cannot rule those settings out.
+           What survives: findings 1 and 2 come from the fits and are not touched. Cost and
+           revenue still move together through total quota, because every estimate is between
+           -1 and 0. What does not: the claim that the levers reach no policies that trade them
+           off. Under some fitted settings they do, through the category mix of the added quota.
+Cost to chase: the finding needs no more computation. Rewording finding 3 in brief section 0,
+           the README and the case study is about half a day of writing. Whether option 3 should
+           be revisited is a decision about a frozen item.
+Decision: 2026-11-28, the user's decision. Finding 3 reworded in brief section 0 and 5.3, the
+           README and the case study, to "a curve at the central estimates, not settled across
+           the fitted range". Option 3 kept.
 

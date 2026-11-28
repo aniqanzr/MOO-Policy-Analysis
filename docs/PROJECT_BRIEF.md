@@ -23,10 +23,13 @@ stage 5 front. Detail and caveats in section 5.3.
    than proportionally, more quota lowers the premium and raises bid revenue at the same time.
    A framing that sets the two against each other, in which tight quota serves revenue at the
    buyer's expense, does not hold under these estimates.
-3. **The frontier has no third dimension.** With cost and revenue moving together, the policies the
-   available levers can reach form a curve, road space against quota, not a surface. The one
-   lever that could have added a dimension, the power threshold between Categories A and B,
-   cannot be modelled from published data, and would barely move revenue if it could.
+3. **At the central estimates the frontier has no third dimension. Across the fitted range that is
+   not settled.** With the trend specification from May 2022, the policies the available levers
+   reach form a curve, road space against quota, not a surface. In the stage 14 sweep, 22 of 48
+   fronts are curves and 21 are surfaces: where Categories A and B respond differently, or
+   Category C barely responds, the levers add quota in category mixes that move revenue at a
+   given total quota. The lever meant to do that on purpose, the power threshold between
+   Categories A and B, cannot be modelled from published data. Reworded 28 November 2026 (F-08).
 
 These are reduced-form estimates on bid revenue only, not total COE revenue (F-02).
 
@@ -511,6 +514,14 @@ threshold to a demand share. If it could be set it would move car revenue by und
 alike. The fallback injection lever adds car quota like `g_ab` does. With the fitted elasticities
 the front is a curve, road space against quota. Reported as a finding about the policy space the
 available levers reach, not as a failure of the tool.
+
+Amended 28 November 2026 after stage 14 (F-08). The curve holds at the central elasticities, the
+trend specification from May 2022, at every goods vehicle load and horizon swept. Across the
+fitted grid it does not: 22 of 48 counted fronts are curves, 21 surfaces and 5 between, so by the
+rule declared before the sweep the shape is not settled. The finding is stated at the central
+setting with that qualification. Option 3 is kept, by the user's decision: the recovered ratio is
+reported across every split of weight between cost and revenue, so it reads the same whichever
+shape holds.
 
 **Finding 4. Published aggregate speeds carry no measurable congestion cost of vehicle growth.**
 Added 25 September 2026 from stage 9. From 2004 to 2023, PCU-weighted vehicle stock per lane-km of
