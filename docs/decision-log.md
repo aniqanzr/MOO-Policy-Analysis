@@ -1422,3 +1422,54 @@ sources. A-24.
 
 Stage 14 is next. Its test for a band too wide to support a conclusion is declared before it runs,
 and goes to the user first.
+
+## 2026-11-28. Stage 14 sensitivity sweep, declared before it runs
+
+Approved by the user and committed before any of it runs. The test for "cannot be told apart from
+noise", which the reporting rule of 25 September required to be declared first, is reading rule 1
+and reading rule 3 below.
+
+**Swept, each re-running stage 11 on a new front:**
+
+- Premium elasticities. Six cells of the declared grid, W1, W2 and W3 by S2 and S3, every category
+  on the same cell; and the central cell, W1 S2, with every category at the low end of its 95
+  percent interval together, then at the high end together. Eight settings. S1 is out, as at stage
+  10. Taking interval ends jointly rather than per category is a choice: per category gives 3^5
+  combinations and no clearer reading. The interval ends can cross zero, B's upper end under S3
+  and E's under S2; they are run as they are.
+- Road load of a goods vehicle or bus: 1.5, 2.0 and 3.0 PCU, and 1.0 as the control at which road
+  load is proportional to quota.
+- Horizon: 5 years, and 10, the COE term.
+
+64 fronts.
+
+**Swept by re-scoring, because they cannot change which policies are on the front:**
+
+- Accumulator offset, F-06: 0, plus and minus 2.87 percent and plus and minus 4.65 percent of
+  today's road load, added to every policy alike. O2 stays monotone in road load.
+- Beta, at the eight display values of stage 13. An axis of the output, not a range.
+
+**Dropped, with the reason.** BPR's level a and lane-km capacity, with and without the 2023 to 2024
+jump. O2 is (x_h / x_0)^beta and both cancel in the ratio, so no setting of either can move any
+output. Brief section 6 listed them when O2 had another form. Not run, rather than run and shown
+to do nothing.
+
+**Reading rules.**
+
+1. Shape. The front is called a curve only if every configuration other than the 1.0 PCU control
+   has a median local s2/s1 under 0.10 on its NSGA-II front, stage 5's measure. A surface only if
+   every one is over 0.15. Otherwise the shape is reported as not settled by the sweep, naming
+   the configurations on each side. The control is reported and not counted.
+2. The current policy. Called dominated only if it is dominated in every configuration. Otherwise
+   reported as dominated in k of N.
+3. The ratio. At each beta, the full range of r = w_congestion / (w_cost + w_revenue) across every
+   configuration, offset and cost and revenue split. A direction, congestion weighted more or less
+   than cost and revenue together in min-max units, is stated only if the whole range is on one
+   side of 1. If it straddles 1, no direction is claimed and the central value is not presented as
+   the result. The width is reported either way.
+
+The all-five-categories variant is run at the central setting and reported beside the band, not
+inside it, because it changes what O1 and O3 mean rather than an uncertain input.
+
+The JSON artifacts for the frontend are written after the sweep, from the central setting, with
+the sweep's bands alongside.
