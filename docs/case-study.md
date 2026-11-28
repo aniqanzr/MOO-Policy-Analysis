@@ -17,6 +17,7 @@ Actual: four working days across 33 calendar days, to Thursday 24 September.
 | 4 September | Stage 3, revenue reconciliation, which failed. Audit of the pre-2010 bidding data. |
 | 24 September | Stage 3 follow-ups. Stage 4, deregistration series and break table. Freeze applied, retroactive to 29 August. Stage 5, which found the front is a curve on one side of unit elasticity. Premium fits, which put it on that side. Option 3 adopted. |
 | 25 September | Stage 7, accumulator backtest, which failed and was accepted as a limitation. Stage 9, congestion calibration, which found nothing to calibrate. |
+| 28 November | Stages 10 to 13. The model on fitted values, the front, the weight map, the recovered congestion weight. Stage 8 folded into stage 11; the rest of stage 6 deferred. |
 
 The freeze date passed with stage 2 not yet run and was not applied for four weeks. Findings
 from those weeks entered the build when the plan said they should not have. Applied on 24
@@ -77,4 +78,18 @@ From the assumptions register. The full wording is there.
   declared fit identifies the BPR exponent, and in the main fits speed rises as vehicles per
   lane-km rise. O2's shape comes from assumed values, and O2 is the only axis that trades against
   anything. A-09.
+- The current policy is off the front, narrowly. At the same congestion a front policy has about
+  1 percent lower cost and 0.9 percent higher bid revenue. The gap comes from the injection line,
+  which gives about a quarter of its COEs to motorcycles that O1 and O3 do not count, and which the
+  model treats as additional vehicles though most of it is redistribution. A finding about the
+  model's omissions, not about LTA. Stage 11.
+- Three quarters of the front is optimal under no linear weighting, though none of it sits more
+  than half a percent of the range off the supported spine. Stage 12.
+- The weight map is banded only approximately. The cost and revenue split moves the winner in 45
+  of 101 rows. F-07.
+- The recovered ratio, congestion against cost and revenue together, is 1.6 to 1.9 at the
+  conventional beta of 4 and runs from 1.25 at beta 1 to 3.4 at beta 10. Beta is not identified,
+  so this is a function, not an estimate. Stage 13.
+- The ratio is not computed by era. Growth rates before February 2018 are not in any committed
+  primary source. A-24.
 

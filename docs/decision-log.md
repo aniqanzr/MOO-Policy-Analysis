@@ -1265,3 +1265,160 @@ among its causes.
 
 Section 0 still lists three findings. Adding the fourth there would be a further amendment to the
 headline, and was not asked for.
+
+## 2026-11-28. Stages 10 to 14 next; stage 8 folded in, the rest of stage 6 deferred
+
+The user's decisions, before stage 10. Stages 10 to 14 run next, ahead of anything for the
+portfolio, because the hero visual, the curve claim on the real model and the case study facts all
+depend on them.
+
+Stage 8 is not run as its own step. It re-runs the stage 5 check on fitted values, and stage 11's
+front on the stage 10 model is that check, measured with stage 5's method and thresholds. The rest
+of stage 6, the break-dummy specification and the elasticity path, is deferred and listed as not
+done. Every estimate in the grid is already on one side of -1, so it cannot change the curve
+verdict. The critical path of 24 September named stage 8 as the first cut; this cuts the stage 6
+remainder too.
+
+Alternative: run the stages in build-sequence order, 6, 8, then 10. Not taken, for the reason
+above.
+
+## 2026-11-28. Stage 10: the model on fitted values
+
+`src/model/coe.py`, `config/model.toml`. The stage 5 model's structure, with these choices.
+
+**Central elasticities.** The user's choice: the trend specification from May 2022, W1 S2, A -0.412
+and B -0.472. C, D and E use the same cell, so every category is on one specification: C -0.307,
+D -0.829, E -0.115. They are re-estimated from committed data each time the model is built, not
+typed into config. First differences and the interval ends go to stage 14. Alternative offered:
+first differences as central, which puts the front nearer the curve and surface boundary. Not
+taken by the user.
+
+**O1 and O3 over A, B and C, with all five as a reported variant.** As stage 5 read its gate.
+Counting motorcycles lets O1 fall by composition (F-04), and with all five the front is a surface
+for that reason alone. Alternative: all five as primary, since the published revenue line counts
+all five. Not taken, for the reason stage 5 gave; the variant is run every time and reported.
+
+**O2 is the BPR delay at the horizon relative to today's, (x_h / x_0)^beta.** Stage 9 found BPR's
+level a not identified. In this ratio a cancels, and so does lane-km capacity, so neither needs a
+value. It orders policies exactly as 1 + a x^beta does for any a > 0. Alternative: 1 + a x^beta
+with an assumed a. Not taken: it would add a number nobody can source, and under min-max
+normalisation the map would not depend on it anyway.
+
+**Constraint: g_c at or above 0.25 percent.** Brief 3.3 asks for a floor on Category C. The value
+is the rate every Annex A footnote from February 2018 says Category C growth "will remain" at.
+It is a constraint, not a bound, so policies under it are still sampled and tagged
+constraint-excluded. Alternatives: a floor of zero, which the bound already gives and would
+exclude nothing; or a floor on C quota in COEs, which would need a number with no source.
+
+**Bounds** stay at 0 to 3 percent for both growth rates, an assumption (A-24): no committed primary
+source gives the historical envelope brief 3.1 asks for.
+
+The current policy, g_ab 0, g_c 0.25 percent and the reference quarter's injection line of 2,258,
+reproduces the reference quarter's quota and premium exactly. O1 122,425 dollars, O3 1,760.6
+million a quarter over A, B and C.
+
+## 2026-11-28. Stage 11 result: a curve on fitted values, and the current policy is dominated
+
+`python -m src.optimise.front`. NSGA-II, population 200, 300 generations, seed 0, with the
+constraint and again without it, and 4,096 sampled policies. 7 seconds.
+
+**The front is a curve.** Median local s2/s1 on the NSGA-II front, stage 5's measure, 0.037. Under
+0.10. The union of that front and the sampled feasible points it does not dominate, 256 points,
+measures 0.082. This is stage 8's check, and A-08's falsification stands on the fitted model.
+Counted over all five categories: 0.294, a surface, by composition.
+
+Why a union. The growth allowance is floored and the injection allocation rounded, so neighbouring
+policies nearly tie, and 58 sampled points were not dominated by the NSGA-II front. They are kept.
+Alternative: a larger population. Not taken; keeping everything non-dominated that was found does
+not depend on guessing a population size.
+
+**The cloud.** 58 front, 3,692 dominated, 346 constraint-excluded. Of the excluded, 49 would be
+non-dominated if the floor were lifted. Those are what the judgement costs.
+
+**The front's shape in policy terms.** Along it, Category C growth sits at its floor, A and B growth
+rises from 0 to 3 percent, and only then does injection rise. Growth goes entirely to cars.
+Injection gives 27 percent of its COEs to motorcycles, which add road load and, with O1 and O3 over
+A, B and C, no counted cost or revenue.
+
+**The current policy is dominated.** Five front points beat it on all three objectives. At the
+same congestion, the nearest front point has O1 0.98 percent lower and bid revenue 0.91 percent
+higher. So it is off the front, narrowly. The mechanism is the one above: the current policy
+holds A and B growth at zero and adds quota through the injection line, part of which goes to
+motorcycles. Brief 5.3 says a policy off the front is a finding about the model's omissions, not
+about LTA. The omissions that matter here: motorcycle buyers are outside O1 and O3 in the primary
+run; the injection line is mostly redistribution of guaranteed deregistrations, a timing shift,
+which the model treats as additional vehicles; and the growth rate is legislated while injection
+is temporary by design, a difference the model does not see. In the all-five variant the current
+policy is not dominated.
+
+Checked against rounding: with the floors and rounding removed from the quota formula, the
+current policy is still dominated and the front ratio is 0.025.
+
+## 2026-11-28. Stage 12 result: most of the front is unsupported, and the map is not cleanly banded
+
+`python -m src.optimise.simplex`. Min-max over the front, the user's choice. Grid step 0.01, 5,151
+weight vectors. Supported points decided exactly by linear programme, per point.
+
+Of 256 front points, 57 win at least one grid vector, 3 are supported but fall between grid lines,
+and 196 are unsupported: non-dominated, and optimal under no linear weighting. Their depth, the
+smallest shortfall against the front over all weight vectors, is at most 0.005 of the objective
+range, median 0.0004. They interleave with the supported points along the whole front. The
+supported points are the spine described in stage 11; the unsupported ones add a little Category C
+growth or injection on top of it. That is the front's thin second dimension, the 0.04 to 0.08 in
+the ratio. With rounding removed, 188 of 250 are unsupported, so rounding is not the cause.
+
+**Bands.** Option 3 expected one winner per congestion weight. Of 101 grid rows of constant
+congestion weight, 56 have one winner whatever the cost and revenue split, and the most in one row
+is 11. Winners in one row differ by up to 0.23 of the front's congestion range, median 0. So the
+map is banded approximately, not exactly. Cost and revenue move together on the front but are not
+proportional, and min-max scales them separately. The annotation in brief section 9, "moving along
+a band changes nothing", overstates it. F-07.
+
+## 2026-11-28. Stage 13: how a dominated policy is read
+
+The brief's query asks under which weights the current policy is optimal. It is dominated, so the
+answer is none. The method chosen covers that case without replacing the policy by a stand-in:
+for each weight vector, the policy's shortfall is its weighted score minus the best front point's,
+in normalised units, and the recovered region is where the shortfall is smallest. For a supported
+front point this is exactly the brief's region, at shortfall zero. For a dominated policy it is
+the value systems under which it comes closest, and the smallest shortfall says how close.
+
+Alternative: replace the policy by the nearest front point that dominates it and read that point's
+region. Not taken. The stand-in sets the answer, and most front points are unsupported and have no
+region at all.
+
+Option 3 says the cost and revenue split cannot be recovered. So the congestion weight is solved
+with the split held fixed at each of 21 values from all cost to all revenue, and the ratio is
+reported across all of them.
+
+## 2026-11-28. Stage 13 result: the recovered ratio as a function of beta
+
+`python -m src.optimise.recovery`. r = w_congestion / (w_cost + w_revenue), min-max over the front.
+Beta does not change which policies are on the front, so the front is found once and re-scored.
+
+| beta | r across every split | smallest shortfall |
+|---|---|---|
+| 1 | 1.25 to 1.48 | 0.0106 |
+| 2 | 1.35 to 1.60 | 0.0101 |
+| 3 | 1.47 to 1.74 | 0.0096 |
+| 4, convention | 1.60 to 1.89 | 0.0092 |
+| 5 | 1.75 to 2.07 | 0.0087 |
+| 6 | 1.92 to 2.27 | 0.0082 |
+| 8 | 2.33 to 2.76 | 0.0071 |
+| 10 | 2.88 to 3.40 | 0.0061 |
+
+Read as: under this model and this normalisation, if beta is 4, the current policy comes closest to
+optimal for a value system that weights congestion 1.6 to 1.9 times as heavily as cost and revenue
+together. It is never exactly optimal: about 1 percent of the objective range short at best. The
+beta values shown are a display range, not an assumed range; nothing is averaged over them.
+
+The split that minimises the shortfall is all revenue and no cost at every beta. That is not
+reported as a revenue weight. F-07 has why, and the alternative normalisation was checked and gives
+the same numbers.
+
+**By era: not run.** Each era needs its growth rate from a primary source. The committed sources
+give only the regime from February 2018, which is the current policy. Not filled from secondary
+sources. A-24.
+
+Stage 14 is next. Its test for a band too wide to support a conclusion is declared before it runs,
+and goes to the user first.

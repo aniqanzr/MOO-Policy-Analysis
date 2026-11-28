@@ -324,6 +324,14 @@ Notes:        The rebuild replaced quota counts with policy parameters. The dang
               falsified for the lever set the plan can build. Option 3's cost is in the decision
               log.
 
+              2026-11-28, stage 11, which carries stage 8 by the user's decision. The model on
+              fitted values (`src/model/coe.py`, trend specification from May 2022 for every
+              category) gives an NSGA-II front with a median local ratio of 0.037, a curve by
+              stage 5's threshold. The front used downstream adds the sampled policies NSGA-II
+              did not dominate and measures 0.082, still under 0.10. Counted over all five
+              categories it is 0.294, a surface, by the composition effect F-04 describes. Pinned
+              in `tests/test_model_front.py`. Status unchanged.
+
 ### A-09. The congestion objective can be identified from available data
 Status:       falsified, 2026-09-25, stage 9, and accepted as a limitation. The published data
               do not identify the BPR exponent in any declared fit, and in the primary fits
@@ -952,6 +960,37 @@ Notes:        Assumed, and swept rather than set:
               main table, because it would make any lever set look two-objective for a reason
               that belongs to the placeholder and not to COE.
 
+### A-24. The stage 10 bounds and horizon are wide enough and not chosen to produce a result
+Status:       accepted as assumptions, 2026-11-28. Swept at stage 14 where the plan says so
+Source:       `config/model.toml`, every value marked there
+Falsified by: the front or the recovered ratio changing materially when a bound or the horizon
+              moves within what LTA has actually set
+Touches:      3.1, stages 10 to 14, the recovered ratio
+Notes:        Assumed:
+
+                  g_ab and g_c upper bound    3 percent a year, kept from stage 5
+                  horizon                     5 years, stage 7's declared window; 10, the COE
+                                              term, is run at stage 14
+
+              Brief 3.1 asks for the historical envelope of growth rates, extended modestly. The
+              committed primary sources do not give one. Every Annex A footnote on file, February
+              2020 onward, states the regime from February 2018: 0 percent for A, B and D, 0.25
+              percent for C. Earlier rates are not in any committed primary source, so the
+              envelope is not read off data and 3 percent stays an assumption.
+
+              The same gap stops stage 13's "by era" step. Each era needs its growth rate from a
+              primary source, and only the current era has one. Not run, and not filled from
+              secondary sources.
+
+              Read from data, not assumed: the injection lever's range, 0 to 5,155 a quarter, the
+              largest redistribution and injection line Annex A prints; its allocation across
+              categories, from the same lines; and the floor on Category C growth, 0.25 percent,
+              the rate Annex A says "will remain". The floor is a constraint, a value judgement,
+              not a bound, so the region under it is sampled and tagged constraint-excluded.
+
+              Not needed, and so not assumed: BPR's level `a`, and lane-km capacity. O2 is the
+              delay at the horizon relative to today's, (x_h / x_0)^beta, in which both cancel.
+
 ---
 
 ## Post-freeze findings
@@ -1054,4 +1093,30 @@ Also assumed: that the 2 to 3 percent median error sits inside the uncertainty A
            2026-09-25, stage 9: the fit gives no interval, so the comparison could not be made
            against data. At beta 4 the offset moves O2's slope by 0.92 to 1.09 times. Checked
            against the assumed range once the stage 9 gate sets it. Still assumed.
+
+### F-07. The weight map is not cleanly banded, and the cost and revenue split is not irrelevant
+Found:     2026-11-28, stages 12 and 13
+Would have changed: the reading of the inverse weight query and its ternary annotation, both
+           frozen as amended under option 3. The amendment says any split of weight between cost
+           and revenue picks the same policy, and the annotation in brief section 9 says "moving
+           along a band changes nothing". Under min-max normalisation on the fitted front that
+           is approximately but not exactly true. Of 101 grid rows of constant congestion weight,
+           56 have one winner whatever the split; the most in one row is 11, and winners in one
+           row differ by up to 0.23 of the front's congestion range. Cost and revenue move
+           together but are not proportional along the front, so their normalised curvatures
+           differ. At stage 13 the weighting under which the current policy comes closest to
+           optimal puts all the non-congestion weight on revenue: shortfall 0.0092 of the range
+           at beta 4, against 0.0146 with it all on cost.
+Not claimed: a revenue weight. The policy is dominated whatever the weights, the difference
+           between splits is half a percent of the range, and it comes from the curvature of two
+           objectives under a normalisation that was chosen. CLAUDE.md rules out asserting a
+           revenue motive, and this is not evidence of one. Stage 13 reports the congestion ratio
+           across every split instead of at the best one.
+Checked: the named alternative normalisation, range over the feasible cloud instead of the
+           front, gives the same numbers to four places, because the feasible cloud's extremes on
+           each objective sit on the front. So the split preference does not depend on that
+           choice. It could under a normalisation of a different kind. None is planned.
+Cost to chase: changing the query's reading would be a further amendment to a frozen item.
+           Under a day of writing; no engine change. Raised, not made.
+Decision: raised to the user, 2026-11-28. Reported as it stands until they decide.
 
