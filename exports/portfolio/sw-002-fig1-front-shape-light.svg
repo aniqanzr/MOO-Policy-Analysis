@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" role="img" aria-labelledby="moo-fig1l-t">
+<title id="moo-fig1l-t">Dot plot of the front&#x27;s local dimension for 48 fronts in the sensitivity sweep, grouped by elasticity setting. Below 0.1 the front is a curve, above 0.15 a surface. 22 are curves and 21 surfaces. The central setting is a curve in every case.</title>
+<defs><linearGradient id="moo-fig1l-bench" x1="0" y1="0" x2="0.6" y2="1"><stop class="moo-s1" offset="0"/><stop class="moo-s2" offset="1"/></linearGradient></defs>
+<style>
+  .moo-s1 { stop-color: #CDD2D5; } .moo-s2 { stop-color: #B4BBBF; }
+  .moo-bg { fill: url(#moo-fig1l-bench); }
+  .moo-grid { stroke: #3E464B; stroke-opacity: .22; stroke-width: 1; }
+  .moo-axis { stroke: #3E464B; stroke-opacity: .6; stroke-width: 1; }
+  .moo-ref { stroke: #16191B; stroke-opacity: .7; stroke-width: 1; stroke-dasharray: 3 3; }
+  .moo-zone { fill: #BBC0C2; }
+  .moo-zone2 { fill: #A8ADB0; }
+  .moo-mark { fill: #3E464B; }
+  .moo-mark-o { fill: none; stroke: #3E464B; stroke-width: 1.5; }
+  .moo-key { fill: #7E1F14; }
+  .moo-whisk { stroke: #3E464B; stroke-width: 2; stroke-linecap: round; }
+  .moo-whisk-key { stroke: #7E1F14; stroke-width: 2; stroke-linecap: round; }
+  .moo-path { fill: none; stroke: #3E464B; stroke-opacity: .5; stroke-width: 1.5; }
+  .moo-band { fill: #B0B4B7; }
+  .moo-band-key { fill: #7E1F14; fill-opacity: .55; }
+  .moo-lab { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 11px; fill: #16191B; }
+  .moo-note { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 10px; fill: #3E464B; }
+  .moo-head { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: .08em; fill: #16191B; }
+</style>
+<rect class="moo-bg" width="640" height="400"/>
+<text class="moo-head" x="24.0" y="30.0" text-anchor="start">IS THE TRADE-OFF A CURVE OR A SURFACE?</text>
+<rect class="moo-zone2" x="230.0" y="56.0" width="63.3" height="280.0"/>
+<rect class="moo-zone" x="325.0" y="56.0" width="285.0" height="280.0"/>
+<text class="moo-note" x="261.7" y="50.0" text-anchor="middle">curve</text>
+<text class="moo-note" x="309.2" y="50.0" text-anchor="middle">neither</text>
+<text class="moo-note" x="467.5" y="50.0" text-anchor="middle">surface</text>
+<line class="moo-grid" x1="230.0" y1="81.0" x2="610.0" y2="81.0"/>
+<text class="moo-lab" x="218.0" y="85.0" text-anchor="end">May 2022 on, trend (central)</text>
+<circle class="moo-key" cx="248.2" cy="73.0" r="4"/>
+<circle class="moo-key" cx="249.5" cy="76.2" r="4"/>
+<circle class="moo-key" cx="253.7" cy="79.4" r="4"/>
+<circle class="moo-key" cx="251.7" cy="82.6" r="4"/>
+<circle class="moo-key" cx="247.6" cy="85.8" r="4"/>
+<circle class="moo-key" cx="251.8" cy="89.0" r="4"/>
+<line class="moo-grid" x1="230.0" y1="115.0" x2="610.0" y2="115.0"/>
+<text class="moo-note" x="218.0" y="119.0" text-anchor="end">May 2022 on, first differences</text>
+<circle class="moo-mark" cx="281.7" cy="107.0" r="4"/>
+<circle class="moo-mark-o" cx="301.5" cy="110.2" r="4"/>
+<circle class="moo-mark" cx="275.4" cy="113.4" r="4"/>
+<circle class="moo-mark-o" cx="282.1" cy="116.6" r="4"/>
+<circle class="moo-mark" cx="280.5" cy="119.8" r="4"/>
+<circle class="moo-mark-o" cx="291.6" cy="123.0" r="4"/>
+<line class="moo-grid" x1="230.0" y1="149.0" x2="610.0" y2="149.0"/>
+<text class="moo-note" x="218.0" y="153.0" text-anchor="end">Feb 2023 on, trend</text>
+<circle class="moo-mark" cx="376.5" cy="141.0" r="4"/>
+<circle class="moo-mark-o" cx="444.8" cy="144.2" r="4"/>
+<circle class="moo-mark" cx="281.5" cy="147.4" r="4"/>
+<circle class="moo-mark-o" cx="287.7" cy="150.6" r="4"/>
+<circle class="moo-mark" cx="280.6" cy="153.8" r="4"/>
+<circle class="moo-mark-o" cx="301.4" cy="157.0" r="4"/>
+<line class="moo-grid" x1="230.0" y1="183.0" x2="610.0" y2="183.0"/>
+<text class="moo-note" x="218.0" y="187.0" text-anchor="end">Feb 2023 on, first differences</text>
+<circle class="moo-mark" cx="296.9" cy="175.0" r="4"/>
+<circle class="moo-mark-o" cx="308.5" cy="178.2" r="4"/>
+<circle class="moo-mark" cx="291.1" cy="181.4" r="4"/>
+<circle class="moo-mark-o" cx="352.6" cy="184.6" r="4"/>
+<circle class="moo-mark" cx="286.1" cy="187.8" r="4"/>
+<circle class="moo-mark-o" cx="284.4" cy="191.0" r="4"/>
+<line class="moo-grid" x1="230.0" y1="217.0" x2="610.0" y2="217.0"/>
+<text class="moo-note" x="218.0" y="221.0" text-anchor="end">Feb 2014 on, trend</text>
+<circle class="moo-mark" cx="439.5" cy="209.0" r="4"/>
+<circle class="moo-mark-o" cx="514.0" cy="212.2" r="4"/>
+<circle class="moo-mark" cx="433.3" cy="215.4" r="4"/>
+<circle class="moo-mark-o" cx="465.5" cy="218.6" r="4"/>
+<circle class="moo-mark" cx="496.7" cy="221.8" r="4"/>
+<circle class="moo-mark-o" cx="480.5" cy="225.0" r="4"/>
+<line class="moo-grid" x1="230.0" y1="251.0" x2="610.0" y2="251.0"/>
+<text class="moo-note" x="218.0" y="255.0" text-anchor="end">Feb 2014 on, first differences</text>
+<circle class="moo-mark" cx="451.7" cy="243.0" r="4"/>
+<circle class="moo-mark-o" cx="565.7" cy="246.2" r="4"/>
+<circle class="moo-mark" cx="519.7" cy="249.4" r="4"/>
+<circle class="moo-mark-o" cx="570.3" cy="252.6" r="4"/>
+<circle class="moo-mark" cx="259.6" cy="255.8" r="4"/>
+<circle class="moo-mark-o" cx="257.1" cy="259.0" r="4"/>
+<line class="moo-grid" x1="230.0" y1="285.0" x2="610.0" y2="285.0"/>
+<text class="moo-note" x="218.0" y="289.0" text-anchor="end">central, interval low ends</text>
+<circle class="moo-mark" cx="318.1" cy="277.0" r="4"/>
+<circle class="moo-mark-o" cx="397.5" cy="280.2" r="4"/>
+<circle class="moo-mark" cx="292.6" cy="283.4" r="4"/>
+<circle class="moo-mark-o" cx="366.0" cy="286.6" r="4"/>
+<circle class="moo-mark" cx="327.3" cy="289.8" r="4"/>
+<circle class="moo-mark-o" cx="356.9" cy="293.0" r="4"/>
+<line class="moo-grid" x1="230.0" y1="319.0" x2="610.0" y2="319.0"/>
+<text class="moo-note" x="218.0" y="323.0" text-anchor="end">central, interval high ends</text>
+<circle class="moo-mark" cx="548.6" cy="311.0" r="4"/>
+<circle class="moo-mark-o" cx="586.1" cy="314.2" r="4"/>
+<circle class="moo-mark" cx="371.2" cy="317.4" r="4"/>
+<circle class="moo-mark-o" cx="394.9" cy="320.6" r="4"/>
+<circle class="moo-mark" cx="270.8" cy="323.8" r="4"/>
+<circle class="moo-mark-o" cx="275.2" cy="327.0" r="4"/>
+<line class="moo-axis" x1="230.0" y1="336.0" x2="610.0" y2="336.0"/>
+<line class="moo-axis" x1="230.0" y1="336.0" x2="230.0" y2="340.0"/>
+<text class="moo-note" x="230.0" y="352.0" text-anchor="middle">0</text>
+<line class="moo-axis" x1="293.3" y1="336.0" x2="293.3" y2="340.0"/>
+<text class="moo-note" x="293.3" y="352.0" text-anchor="middle">0.1</text>
+<line class="moo-axis" x1="356.7" y1="336.0" x2="356.7" y2="340.0"/>
+<text class="moo-note" x="356.7" y="352.0" text-anchor="middle">0.2</text>
+<line class="moo-axis" x1="420.0" y1="336.0" x2="420.0" y2="340.0"/>
+<text class="moo-note" x="420.0" y="352.0" text-anchor="middle">0.3</text>
+<line class="moo-axis" x1="483.3" y1="336.0" x2="483.3" y2="340.0"/>
+<text class="moo-note" x="483.3" y="352.0" text-anchor="middle">0.4</text>
+<line class="moo-axis" x1="546.7" y1="336.0" x2="546.7" y2="340.0"/>
+<text class="moo-note" x="546.7" y="352.0" text-anchor="middle">0.5</text>
+<line class="moo-axis" x1="610.0" y1="336.0" x2="610.0" y2="340.0"/>
+<text class="moo-note" x="610.0" y="352.0" text-anchor="middle">0.6</text>
+<text class="moo-note" x="420.0" y="368.0" text-anchor="middle">local dimension of the front, second over first singular value</text>
+<text class="moo-note" x="24.0" y="368.0" text-anchor="start">filled: 5 years   open: 10 years</text>
+<text class="moo-note" x="24.0" y="382.0" text-anchor="start">goods vehicle load 1.5, 2 and 3 cars&#x27; worth</text>
+</svg>

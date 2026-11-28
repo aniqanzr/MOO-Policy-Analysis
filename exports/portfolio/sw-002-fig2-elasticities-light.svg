@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 474" width="640" height="474" role="img" aria-labelledby="moo-fig2l-t">
+<title id="moo-fig2l-t">Premium elasticity estimates with 95 percent intervals for Categories A, B and C, three windows and two specifications. Every estimate is between 0 and -1: a 1 percent rise in quota lowers the premium by less than 1 percent. The central estimates, May 2022 onward with a trend, are A -0.41, B -0.47, C -0.31.</title>
+<defs><linearGradient id="moo-fig2l-bench" x1="0" y1="0" x2="0.6" y2="1"><stop class="moo-s1" offset="0"/><stop class="moo-s2" offset="1"/></linearGradient></defs>
+<style>
+  .moo-s1 { stop-color: #CDD2D5; } .moo-s2 { stop-color: #B4BBBF; }
+  .moo-bg { fill: url(#moo-fig2l-bench); }
+  .moo-grid { stroke: #3E464B; stroke-opacity: .22; stroke-width: 1; }
+  .moo-axis { stroke: #3E464B; stroke-opacity: .6; stroke-width: 1; }
+  .moo-ref { stroke: #16191B; stroke-opacity: .7; stroke-width: 1; stroke-dasharray: 3 3; }
+  .moo-zone { fill: #BBC0C2; }
+  .moo-zone2 { fill: #A8ADB0; }
+  .moo-mark { fill: #3E464B; }
+  .moo-mark-o { fill: none; stroke: #3E464B; stroke-width: 1.5; }
+  .moo-key { fill: #7E1F14; }
+  .moo-whisk { stroke: #3E464B; stroke-width: 2; stroke-linecap: round; }
+  .moo-whisk-key { stroke: #7E1F14; stroke-width: 2; stroke-linecap: round; }
+  .moo-path { fill: none; stroke: #3E464B; stroke-opacity: .5; stroke-width: 1.5; }
+  .moo-band { fill: #B0B4B7; }
+  .moo-band-key { fill: #7E1F14; fill-opacity: .55; }
+  .moo-lab { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 11px; fill: #16191B; }
+  .moo-note { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 10px; fill: #3E464B; }
+  .moo-head { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: .08em; fill: #16191B; }
+</style>
+<rect class="moo-bg" width="640" height="474"/>
+<text class="moo-head" x="24.0" y="30.0" text-anchor="start">HOW MUCH DOES THE PREMIUM MOVE WITH QUOTA?</text>
+<line class="moo-ref" x1="301.4" y1="62.0" x2="301.4" y2="408.0"/>
+<line class="moo-axis" x1="558.6" y1="62.0" x2="558.6" y2="408.0"/>
+<text class="moo-note" x="305.4" y="60.0" text-anchor="start">-1: premium falls as fast as quota rises</text>
+<text class="moo-lab" x="24.0" y="80.0" text-anchor="start">Cat A, smaller cars</text>
+<text class="moo-note" x="240.0" y="99.5" text-anchor="end">May 2022 on, trend</text>
+<line class="moo-whisk-key" x1="412.2" y1="95.5" x2="493.0" y2="95.5"/>
+<circle class="moo-key" cx="452.6" cy="95.5" r="3.6"/>
+<text class="moo-note" x="240.0" y="114.5" text-anchor="end">May 2022 on, first diff.</text>
+<line class="moo-whisk" x1="457.9" y1="110.5" x2="523.5" y2="110.5"/>
+<circle class="moo-mark" cx="490.7" cy="110.5" r="3.6"/>
+<text class="moo-note" x="240.0" y="129.5" text-anchor="end">Feb 2023 on, trend</text>
+<line class="moo-whisk" x1="394.8" y1="125.5" x2="473.8" y2="125.5"/>
+<circle class="moo-mark" cx="434.3" cy="125.5" r="3.6"/>
+<text class="moo-note" x="240.0" y="144.5" text-anchor="end">Feb 2023 on, first diff.</text>
+<line class="moo-whisk" x1="444.1" y1="140.5" x2="533.1" y2="140.5"/>
+<circle class="moo-mark" cx="488.6" cy="140.5" r="3.6"/>
+<text class="moo-note" x="240.0" y="159.5" text-anchor="end">Feb 2014 on, trend</text>
+<line class="moo-whisk" x1="440.4" y1="155.5" x2="530.3" y2="155.5"/>
+<circle class="moo-mark" cx="485.3" cy="155.5" r="3.6"/>
+<text class="moo-note" x="240.0" y="174.5" text-anchor="end">Feb 2014 on, first diff.</text>
+<line class="moo-whisk" x1="480.1" y1="170.5" x2="553.3" y2="170.5"/>
+<circle class="moo-mark" cx="516.7" cy="170.5" r="3.6"/>
+<text class="moo-lab" x="24.0" y="200.0" text-anchor="start">Cat B, larger cars</text>
+<text class="moo-note" x="240.0" y="219.5" text-anchor="end">May 2022 on, trend</text>
+<line class="moo-whisk-key" x1="364.7" y1="215.5" x2="509.6" y2="215.5"/>
+<circle class="moo-key" cx="437.2" cy="215.5" r="3.6"/>
+<text class="moo-note" x="240.0" y="234.5" text-anchor="end">May 2022 on, first diff.</text>
+<line class="moo-whisk" x1="336.8" y1="230.5" x2="556.8" y2="230.5"/>
+<circle class="moo-mark" cx="446.8" cy="230.5" r="3.6"/>
+<text class="moo-note" x="240.0" y="249.5" text-anchor="end">Feb 2023 on, trend</text>
+<line class="moo-whisk" x1="307.1" y1="245.5" x2="473.1" y2="245.5"/>
+<circle class="moo-mark" cx="390.1" cy="245.5" r="3.6"/>
+<text class="moo-note" x="240.0" y="264.5" text-anchor="end">Feb 2023 on, first diff.</text>
+<line class="moo-whisk" x1="313.6" y1="260.5" x2="559.5" y2="260.5"/>
+<circle class="moo-mark" cx="436.6" cy="260.5" r="3.6"/>
+<text class="moo-note" x="240.0" y="279.5" text-anchor="end">Feb 2014 on, trend</text>
+<line class="moo-whisk" x1="345.7" y1="275.5" x2="421.9" y2="275.5"/>
+<circle class="moo-mark" cx="383.8" cy="275.5" r="3.6"/>
+<text class="moo-note" x="240.0" y="294.5" text-anchor="end">Feb 2014 on, first diff.</text>
+<line class="moo-whisk" x1="464.4" y1="290.5" x2="568.0" y2="290.5"/>
+<circle class="moo-mark" cx="516.2" cy="290.5" r="3.6"/>
+<text class="moo-lab" x="24.0" y="320.0" text-anchor="start">Cat C, goods vehicles</text>
+<text class="moo-note" x="240.0" y="339.5" text-anchor="end">May 2022 on, trend</text>
+<line class="moo-whisk-key" x1="451.3" y1="335.5" x2="507.8" y2="335.5"/>
+<circle class="moo-key" cx="479.5" cy="335.5" r="3.6"/>
+<text class="moo-note" x="240.0" y="354.5" text-anchor="end">May 2022 on, first diff.</text>
+<line class="moo-whisk" x1="513.4" y1="350.5" x2="547.5" y2="350.5"/>
+<circle class="moo-mark" cx="530.4" cy="350.5" r="3.6"/>
+<text class="moo-note" x="240.0" y="369.5" text-anchor="end">Feb 2023 on, trend</text>
+<line class="moo-whisk" x1="472.9" y1="365.5" x2="524.1" y2="365.5"/>
+<circle class="moo-mark" cx="498.5" cy="365.5" r="3.6"/>
+<text class="moo-note" x="240.0" y="384.5" text-anchor="end">Feb 2023 on, first diff.</text>
+<line class="moo-whisk" x1="521.2" y1="380.5" x2="560.5" y2="380.5"/>
+<circle class="moo-mark" cx="540.9" cy="380.5" r="3.6"/>
+<text class="moo-note" x="240.0" y="399.5" text-anchor="end">Feb 2014 on, trend</text>
+<line class="moo-whisk" x1="458.8" y1="395.5" x2="527.5" y2="395.5"/>
+<circle class="moo-mark" cx="493.2" cy="395.5" r="3.6"/>
+<text class="moo-note" x="240.0" y="414.5" text-anchor="end">Feb 2014 on, first diff.</text>
+<line class="moo-whisk" x1="531.0" y1="410.5" x2="554.7" y2="410.5"/>
+<circle class="moo-mark" cx="542.9" cy="410.5" r="3.6"/>
+<line class="moo-axis" x1="250.0" y1="414.0" x2="610.0" y2="414.0"/>
+<line class="moo-axis" x1="250.0" y1="414.0" x2="250.0" y2="418.0"/>
+<text class="moo-note" x="250.0" y="430.0" text-anchor="middle">-1.2</text>
+<line class="moo-axis" x1="301.4" y1="414.0" x2="301.4" y2="418.0"/>
+<text class="moo-note" x="301.4" y="430.0" text-anchor="middle">-1</text>
+<line class="moo-axis" x1="352.9" y1="414.0" x2="352.9" y2="418.0"/>
+<text class="moo-note" x="352.9" y="430.0" text-anchor="middle">-0.8</text>
+<line class="moo-axis" x1="404.3" y1="414.0" x2="404.3" y2="418.0"/>
+<text class="moo-note" x="404.3" y="430.0" text-anchor="middle">-0.6</text>
+<line class="moo-axis" x1="455.7" y1="414.0" x2="455.7" y2="418.0"/>
+<text class="moo-note" x="455.7" y="430.0" text-anchor="middle">-0.4</text>
+<line class="moo-axis" x1="507.1" y1="414.0" x2="507.1" y2="418.0"/>
+<text class="moo-note" x="507.1" y="430.0" text-anchor="middle">-0.2</text>
+<line class="moo-axis" x1="558.6" y1="414.0" x2="558.6" y2="418.0"/>
+<text class="moo-note" x="558.6" y="430.0" text-anchor="middle">0</text>
+<line class="moo-axis" x1="610.0" y1="414.0" x2="610.0" y2="418.0"/>
+<text class="moo-note" x="610.0" y="430.0" text-anchor="middle">0.2</text>
+<text class="moo-note" x="430.0" y="446.0" text-anchor="middle">elasticity of premium to quota, b in ln P = a + b ln Q</text>
+<text class="moo-note" x="24.0" y="462.0" text-anchor="start">Newey-West intervals. Reduced form, not a demand estimate.</text>
+</svg>

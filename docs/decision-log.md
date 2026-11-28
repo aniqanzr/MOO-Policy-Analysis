@@ -1569,3 +1569,16 @@ because an inlined SVG's style rules apply to the whole page.
 
 What the tile does not show: the sweep. It is the central setting only, and the gallery version
 says so.
+
+## 2026-11-28. Four gallery figures for the portfolio
+
+`python -m src.export.figures_svg`, light and dark, to `exports/portfolio/`: the front's dimension
+across the sweep, the premium elasticities with intervals, speeds against vehicles per lane-km,
+and the recovered ratio against beta. Chosen because each carries one finding or one limitation
+and is drawn from committed data. Not chosen: the Pareto cloud, which in three dimensions reads
+poorly as a static image, and the revenue reconciliation, which is one number and goes in the
+text. Same hand-written SVG as the ternary map, no charting dependency.
+
+The speeds figure leaves out 2024 and 2025, where published expressway lane-km jumps 40 percent,
+as stage 9's finding 4 does, and says so on the figure. `exports/portfolio/README.md` carries
+captions, alt text and a draft spec sheet for the site's schema.
