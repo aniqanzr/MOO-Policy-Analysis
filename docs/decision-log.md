@@ -1548,3 +1548,24 @@ Option 3 is kept. The alternative was to reopen it, since its premise was the cu
 the recovered ratio is already reported across every cost and revenue split, so it reads the same
 on a curve or a surface, and reopening a frozen item now costs more than it would change. The
 weight query still does not report a revenue weight.
+
+## 2026-11-28. The ternary map is exported as hand-written SVG for the portfolio
+
+`python -m src.export.ternary_svg` reads `web/data/` and writes five files to `exports/portfolio/`:
+a 210 by 230 tile in three forms (theme-following for inlining, light, dark) and a labelled 640 by
+600 version in light and dark for the spec sheet.
+
+No charting library. The portfolio site has none, and the triangle is plain geometry. The
+alternative, Plotly with kaleido for static export, would add a dependency, needs a decision log
+entry under CLAUDE.md, and gives markup that is hard to restyle into the site's palette.
+
+Encoding, a frontend detail and so provisional. Each grid weight vector at beta 4 is shaded by its
+winning policy's congestion on the front, in six equal steps, one hue (the site's ink mixed into
+its bench steel). Congestion is the top corner, so the map's rough bands run across the triangle.
+The current policy is drawn as a line, the stage 13 congestion weight at each of the 21 cost and
+revenue splits, not as a point: the split cannot be recovered, and a point at the best split would
+show the all-revenue corner F-07 says not to report. Every class and id is prefixed `moo-`,
+because an inlined SVG's style rules apply to the whole page.
+
+What the tile does not show: the sweep. It is the central setting only, and the gallery version
+says so.
