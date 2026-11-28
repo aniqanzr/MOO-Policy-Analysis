@@ -2,13 +2,13 @@
 A Multi-Objective Optimization (MOO) model in Python that maps the trade-offs behind a real public policy and asks what a chosen setting implies about what was valued, using Singapore's Certificate of Entitlement (COE) system as the case study.
 
 ## Findings so far
-Three, as of 24 September 2026. They come from a reduced-form fit of the premium on quota and an early check on the shape of the front, not from the finished model. Detail and caveats are in section 5.3 of the brief.
+Three, as of 28 November 2026, from the premium fits, the model built on them and its sensitivity sweep. Detail and caveats are in section 5.3 of the brief.
 
 1. **The COE premium moves less than proportionally with quota.** In Categories A, B, C and E, in every window and specification tested between 2014 and 2026, a 1 percent rise in quota lowers the premium by less than 1 percent. In standard terms, demand is price-elastic. Motorcycles, Category D, are the exception since 2022. No change in the response over time can be distinguished.
 2. **Affordability and revenue are not in tension through quota.** More quota lowers the premium and raises bid revenue at the same time. A framing that sets the two against each other does not hold under these estimates. This covers bid revenue only, not renewals.
-3. **The front has no third dimension.** With cost and revenue moving together, the policies the available levers reach form a curve, road space against quota, not a surface. The lever that could have added a dimension cannot be modelled from published data.
+3. **At the central estimates the front has no third dimension.** With the trend specification from May 2022, cost and revenue move together and the policies the available levers reach form a curve, road space against quota, not a surface. Across the range of elasticities the fits allow, that is not settled: in the sensitivity sweep 22 of 48 fronts are curves and 21 are surfaces. The lever that could have added a dimension on purpose cannot be modelled from published data.
 
-The project was built to recover a revenue weight from the current policy. Finding 3 means that weight cannot be separated from the weight on affordability, so it is not recovered. What is still recovered is one ratio, congestion against the other two, and it depends heavily on the congestion objective, which is the least well identified of the three.
+The project was built to recover a revenue weight from the current policy. Because cost and revenue move together, that weight cannot be separated from the weight on affordability, so it is not recovered. What is recovered is one ratio, congestion against cost and revenue together. Across every setting swept it is above 1: the current policy comes closest to optimal for a value system that weights congestion more than the other two combined. How much more is not pinned, 1.3 to 4.7 times at the conventional BPR exponent, and it rests on the congestion objective, which the data do not identify.
 
 ## The Goal
 The purpose of this project is not to solve 'Wicked Problems', but to build a tool that translates conflicting perspectives into a shared, mathematical language.

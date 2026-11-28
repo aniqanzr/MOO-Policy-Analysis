@@ -1142,5 +1142,7 @@ Would have changed: finding 3 in brief section 0, "the frontier has no third dim
 Cost to chase: the finding needs no more computation. Rewording finding 3 in brief section 0,
            the README and the case study is about half a day of writing. Whether option 3 should
            be revisited is a decision about a frozen item.
-Decision: raised to the user, 2026-11-28. The brief is not edited until they decide.
+Decision: 2026-11-28, the user's decision. Finding 3 reworded in brief section 0 and 5.3, the
+           README and the case study, to "a curve at the central estimates, not settled across
+           the fitted range". Option 3 kept.
 

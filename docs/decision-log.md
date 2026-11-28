@@ -1537,3 +1537,14 @@ wording is in brief section 0 and option 3's amendment rests on it.
 
 **JSON artifacts.** `python -m src.export.artifacts` writes seven files to `web/data/`, 630 KB in
 all, from the central setting, with the sweep's verdicts in `sensitivity.json`.
+
+## 2026-11-28. Finding 3 reworded after the sweep; option 3 kept
+
+The user's decisions on F-08. Finding 3 now reads: at the central estimates the frontier has no
+third dimension, and across the fitted range that is not settled. Changed in brief section 0 and
+section 5.3, the README and the case study, with the sweep's counts.
+
+Option 3 is kept. The alternative was to reopen it, since its premise was the curve. Not taken:
+the recovered ratio is already reported across every cost and revenue split, so it reads the same
+on a curve or a surface, and reopening a frozen item now costs more than it would change. The
+weight query still does not report a revenue weight.

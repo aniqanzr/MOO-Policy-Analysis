@@ -33,9 +33,10 @@ Three. Wording and caveats as in section 0 and section 5.3 of the brief.
    exception since 2022. No change over time can be distinguished.
 2. Because of that, more quota lowers the premium and raises bid revenue together. Affordability
    and revenue are not in tension through quota. Bid revenue only.
-3. The front is a curve, road space against quota, not a surface. This was the risk stage 5 was
-   built to catch, and it caught it. Reported as a result about the policy space the published
-   levers reach.
+3. At the central estimates the front is a curve, road space against quota, not a surface. This
+   was the risk stage 5 was built to catch, and it caught it. Across the elasticities the fits
+   allow, the stage 14 sweep does not settle it: 22 of 48 fronts are curves and 21 surfaces.
+   Reworded 28 November 2026 (F-08).
 
 What it cost the project. The headline claim was that the current policy implies a recoverable
 weight on revenue. On a curve where cost and revenue move together, that weight cannot be
