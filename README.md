@@ -34,37 +34,42 @@ I picked it over the alternatives (public health, urban housing) for three reaso
 * **It is live.** The zero vehicle growth rate is legislated only until 31 January 2028, so the parameter this model varies is one that comes up for a real decision inside two years.
 
 ## What the Model Produces
-Three objectives (cost of ownership, road congestion, government revenue) against three policy levers (the growth rate for cars, the growth rate for commercial vehicles, and a third lever). The third was meant to be the power output threshold separating the two car categories. It cannot be modelled from published data, and the plan's fallback, a discretionary quota injection, is used instead.
+Three objectives (cost of ownership, road congestion and bid revenue) against three policy levers: the growth rate for cars, the growth rate for goods vehicles and buses, and the quarterly COE injection. The third lever was meant to be the power output threshold separating the two car categories. It cannot be modelled from published data, so the plan's fallback, the injection, is used instead.
 
-* **The feasible space.** Every possible policy sampled and plotted at once, with the Pareto front along its boundary. The dominated interior is what a genuinely failed policy looks like, as opposed to one you simply disagree with. This distinction is the entire point of the project.
-* **The preference map.** With three objectives the weight vector is a triangle, so the whole space of possible value systems renders as one ternary plot, colored by which policy each value system would pick. Because cost and revenue pick the same policies, the map comes out in bands rather than regions, and it is annotated to say so.
-* **The recovered weight.** Locating the current policy on the front and reading off the weight that makes it optimal. With the front a curve, that is one ratio, congestion against cost and revenue together, reported as a band because it depends on how the congestion objective is calibrated.
+The quota itself is never a lever. It is computed by LTA's published formula from the levers, and the premium follows from fitted elasticities.
+
+* **The feasible space.** 4,096 sampled policies plus the optimiser's front, each tagged on the front, dominated or ruled out by a constraint. Dominated means the policy failed: another one is at least as good on everything. Ruled out means a value judgement excluded it: here, cutting goods vehicle growth below the 0.25 percent LTA has committed to. The two are kept separate throughout.
+* **The preference map.** With three objectives the weight vector is a triangle. Every weight vector on a grid is mapped to the policy it would pick. Because cost and revenue move together, the map comes out in rough bands.
+* **The recovered weight.** The current policy is located against the front and the weighting that makes it closest to optimal is read off. That is one ratio, congestion against cost and revenue together, reported as a function of the congestion curve's exponent because the data do not pin it.
+* **The sensitivity sweep.** 64 fronts across the fitted elasticities, goods vehicle road load and the projection horizon, read against rules fixed before it ran.
+
+All of this is written as static JSON to `web/data/`. There is no frontend yet.
 
 ## What I Am Not Claiming
 
 * This does not predict COE prices and was not built to.
 * The recovered weight is what the policy implies under this specific model. It is not anybody's internal reasoning.
 * No Singapore minister has ever framed the COE as a revenue instrument (verified). The stated purpose from 1990 onward is vehicle population control under land scarcity, and the "revenue motive" reading is commentary. Revenue stays in the model as an objective. It was meant to be tested by its recovered weight, and on the current evidence that weight cannot be separated from affordability.
-* The congestion objective is the weakest of the three, and it is now the only one that trades against anything. It is calibrated from roughly twenty annual observations over a period when the vehicle population barely moved, which makes the fitted exponent poorly identified. The uncertainty is reported rather than hidden.
+* The congestion objective is the weakest of the three, and at the central estimates it is the only one that trades against anything. Fitted against 22 years of peak-hour speeds, the congestion curve is not identified at all: speeds held steady or rose while vehicles per lane-km rose, alongside road building, road pricing and the growth of rail. Its shape comes from the conventional engineering value, shown across a range rather than estimated.
+* The current policy sits off the front in 49 of the 64 swept settings, by about 1 percent on cost and revenue at the same congestion. That is a finding about what the model leaves out, mainly that it treats the injection line as extra vehicles when most of it is redistribution. It is not a finding about LTA.
+* The vehicle stock model misses the published 5-year change in stock by about 3 percent, because some vehicles enter outside the bidding. Accepted as a limitation.
 * The premium fits are reduced form. Part of the quota within a quarter depends on demand, because unused quota carries forward.
 * Computed bid revenue is 79 percent of the published revenue line for FY2024. The reconciliation failed and is reported as failed.
 * Most importantly, MOO assumes a fixed mapping from decisions to outcomes, and wicked problems do not have one, partly because intervening changes the problem. There is good reason to think the COE altered the very demand behavior it was measuring. So this does not model a wicked problem. It forces one into a tame formulation, and tries to make every choice involved in that forcing visible and contestable.
 
-## Project Status (Work in Progress)
-This is an active, self-directed research project.
-
+## Project Status
 * [x] **Philosophy:** The philosophical paper is in the drafting stage.
 * [x] **Scenario:** Locked to Singapore's COE, with the alternatives documented and rejected.
 * [x] **Research:** Policy mechanism verified against primary sources, data sources confirmed live.
 * [x] **Specification:** Brief, assumptions register and build sequence complete.
 * [x] **Data:** Pipeline, deregistration series and break table.
-* [ ] **Fits:** Premium response fitted and tested for drift. Accumulator backtest and congestion calibration to go.
-* [ ] **Model:** Front generation and preference mapping.
+* [x] **Fits:** Premium response, accumulator backtest (failed, accepted as a limitation), congestion calibration (not identified, accepted as a limitation).
+* [x] **Model:** Front generation, preference map, recovered weight and sensitivity sweep. The elasticity path over time and the by-era comparison were not done.
 * [ ] **Frontend:** Visualization and deployment.
 * [ ] **Writeup:** Case study.
 
 ## Running It
-Python 3.11.
+Python 3.11 or later. The test suite also passes on 3.13 with the pinned requirements.
 
 ```bash
 python3 -m venv .venv
@@ -73,11 +78,25 @@ pip install -r requirements.txt
 pytest
 ```
 
-Raw data downloads are committed, so the pipeline runs from a clean clone without fetching
-anything. Layout follows section 7 of the brief: `src/fit` holds the fitted relationships,
-`src/model` the quota formula, objectives and constraints, `src/optimise` the pymoo runs and
-the weight simplex map, `src/export` the JSON writers, and `web` the static frontend that
-reads that JSON.
+The suite takes about a minute and a half. It includes the optimiser benchmarks, the quota formula against every Annex A table, the fits, and the results of each stage.
+
+Raw data downloads are committed, so nothing is fetched. Each stage runs on its own and prints its result:
+
+```bash
+python -m src.fit.premium                  # premium elasticities, Categories A and B
+python -m src.fit.congestion               # BPR calibration against peak-hour speeds
+python -m src.model.accumulator            # vehicle stock backtest
+python -m src.optimise.collinearity        # stage 5, front shape under placeholder values
+python -m src.model.coe                    # the model on fitted values
+python -m src.optimise.front               # the front and the tagged cloud, about 7 seconds
+python -m src.optimise.recovery            # the recovered congestion weight by beta
+python -m src.optimise.sensitivity         # the full sweep, about 40 minutes
+python -m src.export.artifacts             # JSON for the frontend, into web/data
+```
+
+`python -m src.optimise.sensitivity --report` reads the committed sweep instead of re-running it.
+
+Layout follows section 7 of the brief: `src/fit` holds the fitted relationships, `src/model` the quota formula, objectives and constraints, `src/optimise` the pymoo runs, the weight map and the sweep, `src/export` the JSON writers, and `web` the static frontend that will read that JSON.
 
 ## Documentation
 The reasoning behind this project is a deliverable instead of a scaffolding.
@@ -91,7 +110,11 @@ The reasoning behind this project is a deliverable instead of a scaffolding.
 The assumptions register is the one that does the work. An early version of this specification treated the COE quota as a policy lever. It is not one. It is computed by a published formula, and finding that out on day one rebuilt the core of the model. I documented that rebuild instead of correcting it.
 
 ## Tech & Concepts
-* **Core Tech:** Python, Pymoo, pandas and statsmodels for the fitted relationships, Plotly for visualization.
+* **Core Tech:** Python, pymoo (NSGA-II), numpy, pandas, statsmodels for the fitted relationships, and scipy's linear programming for the weight map. Plotly is planned for the frontend and not yet used.
 * **Architecture:** The front and the preference map are computed offline and shipped as static JSON, so the deployed site needs no backend and no database.
 * **Data:** Singapore government open data. LTA bidding results and vehicle statistics via data.gov.sg, LTA quarterly quota press releases for the formula and deregistration counts, Ministry of Finance revenue tables. Raw downloads are committed so the pipeline reproduces from a clean clone.
 * **Core Concepts:** Multi-Objective Optimization (MOO), Pareto efficiency, Decision Science, Public Policy Analysis, Perspectivism, Wicked Problems.
+
+## License
+The code and documentation are under the MIT licence, see [`LICENSE`](LICENSE). The data under `data/raw/` belongs to its publishers and is not covered by it. Data from data.gov.sg is used under the Singapore Open Data Licence version 1.0. [`NOTICE.md`](NOTICE.md) gives the attribution and terms for every source.
+
