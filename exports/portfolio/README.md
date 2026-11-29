@@ -11,6 +11,11 @@ python -m src.export.figures_svg    # the gallery figures
 Every SVG is plain markup in the site's palette, IBM Plex Mono for text, and has a `<title>`
 for screen readers. Classes and ids are prefixed `moo-`.
 
+Sizes. The tile is 210 by 230 and its shading is traced as smooth shapes, so it stays clean when
+the bench zooms it to fill the screen. The gallery files are 320 wide, drawn for a display width of
+280 to 320 pixels: the smallest text renders at 9.6 pixels or more at 280. Each file was checked in
+Chromium at 1x and 3x.
+
 ## Tile
 
 | File | Use |
@@ -25,7 +30,7 @@ The line draws in over 1.6 seconds on load. It is off under `prefers-reduced-mot
 
 ## Gallery
 
-Each has a `-light.svg` and a `-dark.svg`.
+Each has a `-light.svg` and a `-dark.svg`, 320 wide.
 
 | File | Caption |
 |---|---|
@@ -38,14 +43,15 @@ Each has a `-light.svg` and a `-dark.svg`.
 Alt text, in order:
 
 1. Ternary map with horizontal bands of shading from light at the top corner, congestion, to
-   dark at the bottom edge between cost and revenue. A red line crosses the upper middle.
-2. Dot plot of 48 fronts by elasticity setting against a curve zone below 0.10 and a surface
-   zone above 0.15. The central setting sits in the curve zone; the 2014 window and the interval
-   ends mostly sit in the surface zone.
-3. Eighteen estimates with intervals for Categories A, B and C, all between 0 and -1, with a
-   dashed line at -1.
-4. Two scatter plots of peak-hour speed against vehicles per lane-km, 2004 to 2023, for
-   expressways and arterial roads. Neither shows speed falling as vehicles rise.
+   dark at the bottom edge between cost and revenue. A red line crosses the upper middle. A
+   legend of the six shades sits below.
+2. Dot plot of 48 fronts, one row per elasticity setting with its label above, against a curve
+   zone below 0.10 and a surface zone above 0.15. The central setting, in red, sits in the curve
+   zone; the 2014 window and the interval ends mostly sit in the surface zone.
+3. Eighteen estimates with intervals for Categories A, B and C, grouped by category, all between
+   0 and -1, with a dashed line at -1. The central estimates are red.
+4. Two scatter plots stacked, expressways above arterial roads, of peak-hour speed against
+   vehicles per lane-km, 2004 to 2023. Neither shows speed falling as vehicles rise.
 5. Two bands against the BPR exponent from 1 to 10 on a log scale, both above a dashed line at
    1. The full sweep band widens from about 1 to 26; the central band runs from 1.25 to 3.4.
 

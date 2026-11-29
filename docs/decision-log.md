@@ -1582,3 +1582,22 @@ text. Same hand-written SVG as the ternary map, no charting dependency.
 The speeds figure leaves out 2024 and 2025, where published expressway lane-km jumps 40 percent,
 as stage 9's finding 4 does, and says so on the figure. `exports/portfolio/README.md` carries
 captions, alt text and a draft spec sheet for the site's schema.
+
+## 2026-11-29. Portfolio SVGs redrawn for how the site shows them
+
+Two problems found on the site. The tile's shading was drawn as about 118 thin strips from the
+0.01 grid, whose stepped edges showed when the bench zooms the tile about 3x. The gallery figures
+were 640 wide with 10 to 11 unit text, shown about 280 pixels wide, so text rendered at 4 to 5
+pixels.
+
+The ternary map now recomputes the winning policy from `front.json` on a grid about 900 points
+across, which matches `simplex.json` exactly on the 0.01 grid. Each band boundary is traced with
+marching squares (numpy, no new dependency), simplified with Douglas-Peucker, densified and
+smoothed with two rounds of Chaikin, then simplified again. Bands are drawn as nested layers, the
+region at band k or darker over the band below, so no two bands share an edge and no seam can
+show. Weights outside the triangle are clamped to the nearest edge so outlines fall in the
+clipped margin. The alternative, overlapping strips with a matching stroke, keeps the steps.
+
+The gallery figures and the gallery ternary map are redrawn at 320 wide with 11 and 12 unit
+text, thicker lines and markers, fewer tick labels, row labels above rows in figure 1 and the two
+panels of figure 3 stacked. Same filenames, so the site only needs the files copied again.
