@@ -136,3 +136,18 @@ def test_recovered_ratio_at_the_conventional_beta(recoveries):
     assert lo == pytest.approx(1.60, abs=0.05)
     assert hi == pytest.approx(1.89, abs=0.05)
     assert recoveries[4.0].shortfall == pytest.approx(0.0092, abs=0.002)
+
+
+# ----- F-09 -----
+
+def test_ratio_depends_on_the_growth_bound_but_stays_above_one():
+    """F-09: the bound on g_ab and g_c moves the ratio's size, not its side of 1, from 1 to 5%."""
+    from src.model.placeholder_objectives import injection_range
+
+    ratios = {}
+    for upper in (0.01, 0.05):
+        model = build(bounds=((0.0, upper), (0.0, upper), injection_range()))
+        ratios[upper] = rc.recover(fr.run(model), 4.0).ratio_across_splits
+    assert ratios[0.01][0] == pytest.approx(1.14, abs=0.05)
+    assert ratios[0.05][1] == pytest.approx(2.67, abs=0.1)
+    assert min(ratios[0.01]) > 1

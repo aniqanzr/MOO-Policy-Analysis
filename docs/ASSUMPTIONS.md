@@ -1146,3 +1146,28 @@ Decision: 2026-11-28, the user's decision. Finding 3 reworded in brief section 0
            README and the case study, to "a curve at the central estimates, not settled across
            the fitted range". Option 3 kept.
 
+### F-09. The recovered ratio's size depends on the growth-rate bound, which the sweep did not vary
+Found:     2026-12-16, a check run while answering a question about the findings
+Would have changed: the stage 14 sweep and the wording of the recovered ratio. The upper bound on
+           `g_ab` and `g_c`, 3 percent a year, is an assumption (A-24) and was not swept. The
+           current policy, zero growth for cars, sits near the low-congestion end of the front,
+           and how near depends on how far the front reaches. At beta 4, central setting,
+           re-running with other upper bounds:
+
+               upper bound   r across splits   current policy's normalised congestion
+               1 percent     1.14 to 1.23      0.25
+               2 percent     1.40 to 1.60      0.17
+               3 percent     1.60 to 1.89      0.12, the setting used
+               5 percent     2.07 to 2.67      0.07
+
+           The ratio stays above 1 across these bounds, so the direction stated after stage 14
+           holds for them. Its size roughly doubles from the narrowest to the widest, and a bound
+           under 1 percent could take it below 1. Part of the recovered weight on congestion is
+           the position of a zero-growth policy inside a range the project chose.
+           The current policy is dominated at every bound tried.
+Cost to chase: under a day to add the bound to the sweep, declared first, and re-run. Sourcing
+           the historical envelope of growth rates, which brief 3.1 asked for and A-24 could not
+           supply, is the better fix and needs LTA or MOT primary sources for rates before 2018.
+Decision: not chased, documented, by the user's decision to close the project here. The ratio is
+           stated as holding within the growth range the model considers.
+

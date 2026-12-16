@@ -91,8 +91,8 @@ revenue come together. At the central estimates that leaves one trade-off, road 
 the number of cars. Across the range the fits allow, that is not settled: some settings still
 let cost and revenue pull apart.
 
-Today's policy comes closest to optimal for a value system that weights congestion more than
-cost and revenue together. How much more depends on the shape of the congestion curve, which
+Within the range of growth rates the model considers, today's policy comes closest to optimal
+for a value system that weights congestion more than cost and revenue together. How much more depends on the shape of the congestion curve, which
 published speeds cannot pin down: they barely moved while vehicles per lane-km rose.
 
 ### What it doesn't claim
