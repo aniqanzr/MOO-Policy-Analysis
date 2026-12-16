@@ -8,12 +8,15 @@ Four figures, each in light and dark, to `exports/portfolio/`:
 
     sw-002-fig1-front-shape    front dimension across the stage 14 sweep, by elasticity setting
     sw-002-fig2-elasticities   premium elasticity estimates with 95 percent intervals
-    sw-002-fig3-speeds         peak-hour speed against vehicle stock per lane-km, 2004 to 2023
+    sw-002-fig3-speeds         peak-hour speed against vehicle stock per lane-km, 2004 to 2023,
+                               expressways above arterial roads
     sw-002-fig4-ratio          the recovered congestion ratio as a function of beta
 
-Every number is read from committed data or re-estimated from it; nothing is typed in. Text uses
-the site's ink tokens, marks use ink2, and the one thing each figure is about is oxblood. Classes
-and ids are prefixed `moo-` as in the ternary map.
+Sized for the spec sheet, which shows them 280 to 320 pixels wide: every viewBox is 320 wide, the
+smallest text is 11 units, so it renders at 9.6 pixels or more, and lines and markers are thick
+enough to survive the scale. Every number is read from committed data or re-estimated from it;
+nothing is typed in. Text uses the site's ink tokens, marks use ink2, and the one thing each
+figure is about is oxblood. Classes and ids are prefixed `moo-` as in the ternary map.
 """
 
 from __future__ import annotations
@@ -32,21 +35,22 @@ from src.fit import premium as prem
 from src.optimise import front as fr
 from src.optimise import sensitivity as sens
 
-W, H = 640, 420
+W = 320
+LEFT, RIGHT = 16, 304   # outer margins
 
 
 class Fig:
-    """A tiny SVG builder. Coordinates in page pixels."""
+    """A tiny SVG builder. Coordinates in viewBox units."""
 
-    def __init__(self, c, w=W, h=H, title=""):
-        self.c, self.w, self.h, self.title = c, w, h, title
+    def __init__(self, c, h, title=""):
+        self.c, self.h, self.title = c, h, title
         self.parts = []
 
     def add(self, s):
         self.parts.append(s)
 
-    def text(self, x, y, s, cls="moo-note", anchor="start", extra=""):
-        self.add(f'<text class="{cls}" x="{x:.1f}" y="{y:.1f}" text-anchor="{anchor}"{extra}>'
+    def text(self, x, y, s, cls="moo-note", anchor="start"):
+        self.add(f'<text class="{cls}" x="{x:.1f}" y="{y:.1f}" text-anchor="{anchor}">'
                  f'{escape(s)}</text>')
 
     def line(self, x1, y1, x2, y2, cls="moo-grid"):
@@ -64,30 +68,34 @@ class Fig:
         style = f"""
   .moo-s1 {{ stop-color: {c['steel1']}; }} .moo-s2 {{ stop-color: {c['steel2']}; }}
   .moo-bg {{ fill: url(#moo-{uid}-bench); }}
-  .moo-grid {{ stroke: {c['ink2']}; stroke-opacity: .22; stroke-width: 1; }}
-  .moo-axis {{ stroke: {c['ink2']}; stroke-opacity: .6; stroke-width: 1; }}
-  .moo-ref {{ stroke: {c['ink']}; stroke-opacity: .7; stroke-width: 1; stroke-dasharray: 3 3; }}
+  .moo-grid {{ stroke: {c['ink2']}; stroke-opacity: .25; stroke-width: 1; }}
+  .moo-axis {{ stroke: {c['ink2']}; stroke-opacity: .7; stroke-width: 1.25; }}
+  .moo-ref {{ stroke: {c['ink']}; stroke-opacity: .75; stroke-width: 1.5; stroke-dasharray: 4 3; }}
   .moo-zone {{ fill: {mix(c['ink'], c['steel1'], .10)}; }}
-  .moo-zone2 {{ fill: {mix(c['ink'], c['steel1'], .20)}; }}
+  .moo-zone2 {{ fill: {mix(c['ink'], c['steel1'], .22)}; }}
   .moo-mark {{ fill: {c['ink2']}; }}
-  .moo-mark-o {{ fill: none; stroke: {c['ink2']}; stroke-width: 1.5; }}
+  .moo-mark-o {{ fill: none; stroke: {c['ink2']}; stroke-width: 2; }}
   .moo-key {{ fill: {c['oxblood']}; }}
-  .moo-whisk {{ stroke: {c['ink2']}; stroke-width: 2; stroke-linecap: round; }}
-  .moo-whisk-key {{ stroke: {c['oxblood']}; stroke-width: 2; stroke-linecap: round; }}
-  .moo-path {{ fill: none; stroke: {c['ink2']}; stroke-opacity: .5; stroke-width: 1.5; }}
-  .moo-band {{ fill: {mix(c['ink'], c['steel1'], .16)}; }}
-  .moo-band-key {{ fill: {c['oxblood']}; fill-opacity: .55; }}
-  .moo-lab {{ font-family: {MONO}; font-size: 11px; fill: {c['ink']}; }}
-  .moo-note {{ font-family: {MONO}; font-size: 10px; fill: {c['ink2']}; }}
-  .moo-head {{ font-family: {MONO}; font-size: 11px; letter-spacing: .08em; fill: {c['ink']}; }}
+  .moo-whisk {{ stroke: {c['ink2']}; stroke-width: 2.5; stroke-linecap: round; }}
+  .moo-whisk-key {{ stroke: {c['oxblood']}; stroke-width: 2.5; stroke-linecap: round; }}
+  .moo-path {{ fill: none; stroke: {c['ink2']}; stroke-opacity: .55; stroke-width: 2;
+              stroke-linejoin: round; }}
+  .moo-band {{ fill: {mix(c['ink'], c['steel1'], .18)}; }}
+  .moo-band-key {{ fill: {c['oxblood']}; fill-opacity: .6; }}
+  .moo-lab {{ font-family: {MONO}; font-size: 12px; fill: {c['ink']}; }}
+  .moo-note {{ font-family: {MONO}; font-size: 11px; fill: {c['ink2']}; }}
+  .moo-yr {{ font-family: {MONO}; font-size: 12px; fill: {c['ink']}; paint-order: stroke;
+            stroke: {c['steel1']}; stroke-width: 4px; stroke-linejoin: round; }}
+  .moo-head {{ font-family: {MONO}; font-size: 12px; font-weight: 500; letter-spacing: .06em;
+              fill: {c['ink']}; }}
 """
-        return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {self.w} {self.h}" '
-                f'width="{self.w}" height="{self.h}" role="img" aria-labelledby="moo-{uid}-t">\n'
+        return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {self.h}" '
+                f'width="{W}" height="{self.h}" role="img" aria-labelledby="moo-{uid}-t">\n'
                 f'<title id="moo-{uid}-t">{escape(self.title)}</title>\n<defs>'
                 f'<linearGradient id="moo-{uid}-bench" x1="0" y1="0" x2="0.6" y2="1">'
                 f'<stop class="moo-s1" offset="0"/><stop class="moo-s2" offset="1"/>'
                 f'</linearGradient></defs>\n<style>{style}</style>\n'
-                f'<rect class="moo-bg" width="{self.w}" height="{self.h}"/>\n'
+                f'<rect class="moo-bg" width="{W}" height="{self.h}"/>\n'
                 + "\n".join(self.parts) + "\n</svg>\n")
 
 
@@ -116,85 +124,88 @@ def fig1(c):
     curve = sum(f["s2_nsga"] < fr.CURVE_BELOW for f in fronts)
     surface = sum(f["s2_nsga"] > fr.SURFACE_ABOVE for f in fronts)
     title = (f"Dot plot of the front's local dimension for {counted} fronts in the sensitivity "
-             f"sweep, grouped by elasticity setting. Below {fr.CURVE_BELOW} the front is a curve, "
-             f"above {fr.SURFACE_ABOVE} a surface. {curve} are curves and {surface} surfaces. "
-             f"The central setting is a curve in every case.")
-    g = Fig(c, h=400, title=title)
-    left, right, top = 230, 610, 64
-    rowh = 34
-    x = lin(0, 0.6, left, right)
+             f"sweep, one row per elasticity setting, each row labelled above its dots. Below "
+             f"{fr.CURVE_BELOW} the front is a curve, above {fr.SURFACE_ABOVE} a surface. "
+             f"{curve} are curves and {surface} surfaces. The central setting, in red, is a "
+             f"curve in every case.")
+    rowh, top = 36, 70
     bottom = top + rowh * len(SETTING_LABEL)
-    g.text(24, 30, "IS THE TRADE-OFF A CURVE OR A SURFACE?", "moo-head")
-    g.rect(x(0), top - 8, x(fr.CURVE_BELOW) - x(0), bottom - top + 8, "moo-zone2")
-    g.rect(x(fr.SURFACE_ABOVE), top - 8, x(0.6) - x(fr.SURFACE_ABOVE), bottom - top + 8, "moo-zone")
-    g.text(x(0.05), top - 14, "curve", "moo-note", "middle")
-    g.text(x(0.125), top - 14, "neither", "moo-note", "middle")
-    g.text(x(0.375), top - 14, "surface", "moo-note", "middle")
+    g = Fig(c, h=bottom + 84, title=title)
+    x = lin(0, 0.6, LEFT, RIGHT)
+    g.text(LEFT, 28, "CURVE OR SURFACE?", "moo-head")
+    g.rect(x(0), top - 6, x(fr.CURVE_BELOW) - x(0), bottom - top + 6, "moo-zone2")
+    g.rect(x(fr.SURFACE_ABOVE), top - 6, x(0.6) - x(fr.SURFACE_ABOVE), bottom - top + 6,
+           "moo-zone")
+    g.text(x(0) + 4, top - 12, "curve", "moo-lab")
+    g.text(x(0.6), top - 12, "surface", "moo-lab", "end")
     for i, (setting, label) in enumerate(SETTING_LABEL.items()):
-        y = top + rowh * i + rowh / 2
-        g.line(left, y, right, y)
-        g.text(left - 12, y + 4, label, "moo-lab" if i == 0 else "moo-note", "end")
+        y0 = top + rowh * i
+        g.text(LEFT + 4, y0 + 13, label, "moo-lab" if i == 0 else "moo-note")
+        y = y0 + 26
         mine = [f for f in fronts if (f["window"], f["specification"], f["end"]) == setting]
         mine.sort(key=lambda f: (f["pcu_C"], f["years"]))
         for k, f in enumerate(mine):
-            dy = (k - (len(mine) - 1) / 2) * 3.2
+            dy = (k - (len(mine) - 1) / 2) * 1.6
             cls = "moo-key" if i == 0 else ("moo-mark" if f["years"] == 5 else "moo-mark-o")
-            g.dot(x(f["s2_nsga"]), y + dy, 4, cls)
-    g.line(left, bottom, right, bottom, "moo-axis")
-    for t in (0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6):
-        g.line(x(t), bottom, x(t), bottom + 4, "moo-axis")
-        g.text(x(t), bottom + 16, f"{t:g}", "moo-note", "middle")
-    g.text((left + right) / 2, bottom + 32, "local dimension of the front, second over first "
-           "singular value", "moo-note", "middle")
-    g.text(24, bottom + 32, "filled: 5 years   open: 10 years", "moo-note")
-    g.text(24, bottom + 46, "goods vehicle load 1.5, 2 and 3 cars' worth", "moo-note")
+            g.dot(x(f["s2_nsga"]), y + dy, 4.5, cls)
+        if i:
+            g.line(x(0), y0, x(0.6), y0)
+    g.line(LEFT, bottom, RIGHT, bottom, "moo-axis")
+    for t in (0, 0.2, 0.4, 0.6):
+        g.line(x(t), bottom, x(t), bottom + 5, "moo-axis")
+        g.text(x(t), bottom + 18, f"{t:g}", "moo-note",
+               "start" if t == 0 else ("end" if t == 0.6 else "middle"))
+    g.text(x(fr.CURVE_BELOW), bottom + 18, f"{fr.CURVE_BELOW:g}", "moo-note", "middle")
+    g.text(LEFT, bottom + 38, "front dimension, 2nd over 1st singular value", "moo-note")
+    g.text(LEFT, bottom + 56, "filled: 5 years   open: 10 years", "moo-note")
+    g.text(LEFT, bottom + 72, "goods vehicles at 1.5, 2 and 3 cars' load", "moo-note")
     return g
 
 
 # ----- figure 2 -----
 
 CATEGORY = {"A": "Cat A, smaller cars", "B": "Cat B, larger cars", "C": "Cat C, goods vehicles"}
-WINDOW = {"W1": "May 2022 on", "W2": "Feb 2023 on", "W3": "Feb 2014 on"}
-SPEC = {"S2": "trend", "S3": "first diff."}
+WINDOW = {"W1": "2022", "W2": "2023", "W3": "2014"}
+SPEC = {"S2": "trend", "S3": "diff"}
 
 
 def fig2(c):
     est = [prem.fit(cat, w, s) for cat in CATEGORY for w in WINDOW for s in SPEC]
     title = ("Premium elasticity estimates with 95 percent intervals for Categories A, B and C, "
-             "three windows and two specifications. Every estimate is between 0 and -1: a 1 "
-             "percent rise in quota lowers the premium by less than 1 percent. The central "
-             "estimates, May 2022 onward with a trend, are A -0.41, B -0.47, C -0.31.")
-    rowh, top = 15, 58
-    gap = 30   # each category gets a header line above its six rows
-    h = top + len(est) * rowh + 3 * gap + 56
-    g = Fig(c, h=h, title=title)
-    left, right = 250, 610
-    x = lin(-1.2, 0.2, left, right)
-    g.text(24, 30, "HOW MUCH DOES THE PREMIUM MOVE WITH QUOTA?", "moo-head")
+             "three start dates and two specifications, grouped by category. Every estimate is "
+             "between 0 and -1: a 1 percent rise in quota lowers the premium by less than 1 "
+             "percent. The central estimates, from May 2022 with a trend, are in red: A -0.41, "
+             "B -0.47, C -0.31.")
+    rowh, head, top = 17, 24, 44
+    label_end, left = 98, 112
+    bottom = top + 3 * head + len(est) * rowh + 4
+    g = Fig(c, h=bottom + 112, title=title)
+    x = lin(-1.2, 0.2, left, RIGHT)
+    g.text(LEFT, 28, "HOW FAR DOES THE PREMIUM MOVE?", "moo-head")
     y = top
-    bottom = top + len(est) * rowh + 3 * gap - 10
-    g.line(x(-1), top + 4, x(-1), bottom, "moo-ref")
-    g.line(x(0), top + 4, x(0), bottom, "moo-axis")
-    g.text(x(-1) + 4, top + 2, "-1: premium falls as fast as quota rises", "moo-note")
     for n, e in enumerate(est):
         if n % 6 == 0:
-            y += gap
-            g.text(24, y - 8, CATEGORY[e.category], "moo-lab")
+            y += head
+            g.text(LEFT, y - 6, CATEGORY[e.category], "moo-lab")
+            # Reference lines per group, so they never run through a heading.
+            g.line(x(-1), y, x(-1), y + 6 * rowh, "moo-ref")
+            g.line(x(0), y, x(0), y + 6 * rowh, "moo-axis")
         yy = y + rowh / 2
-        g.text(left - 10, yy + 4, f"{WINDOW[e.window]}, {SPEC[e.specification]}",
-               "moo-note", "end")
+        g.text(label_end, yy + 4, f"{WINDOW[e.window]} {SPEC[e.specification]}", "moo-note", "end")
         key = (e.window, e.specification) == ("W1", "S2")
         lo, hi = max(e.low, -1.2), min(e.high, 0.2)
         g.line(x(lo), yy, x(hi), yy, "moo-whisk-key" if key else "moo-whisk")
-        g.dot(x(e.b), yy, 3.6, "moo-key" if key else "moo-mark")
+        g.dot(x(e.b), yy, 4.5, "moo-key" if key else "moo-mark")
         y += rowh
-    g.line(left, bottom + 6, right, bottom + 6, "moo-axis")
-    for t in (-1.2, -1, -0.8, -0.6, -0.4, -0.2, 0, 0.2):
-        g.line(x(t), bottom + 6, x(t), bottom + 10, "moo-axis")
-        g.text(x(t), bottom + 22, f"{t:g}", "moo-note", "middle")
-    g.text((left + right) / 2, bottom + 38, "elasticity of premium to quota, b in ln P = a + b ln Q",
-           "moo-note", "middle")
-    g.text(24, bottom + 54, "Newey-West intervals. Reduced form, not a demand estimate.", "moo-note")
+    g.line(left, bottom, RIGHT, bottom, "moo-axis")
+    for t in (-1, -0.5, 0):
+        g.line(x(t), bottom, x(t), bottom + 5, "moo-axis")
+        g.text(x(t), bottom + 18, f"{t:g}", "moo-note", "middle")
+    g.text(LEFT, bottom + 40, "elasticity b, in ln P = a + b ln Q", "moo-note")
+    g.text(LEFT, bottom + 56, "dashed: -1, premium falls as fast", "moo-note")
+    g.text(LEFT, bottom + 70, "as quota rises", "moo-note")
+    g.text(LEFT, bottom + 86, "year: start of window. diff: first", "moo-note")
+    g.text(LEFT, bottom + 100, "differences. 95% Newey-West intervals.", "moo-note")
     return g
 
 
@@ -205,41 +216,44 @@ def fig3(c):
     frames = {r: cong.data(r, cfg).loc[2004:2023] for r in ("expressway", "arterial")}
     e = frames["expressway"]
     rise = 100 * (e["x"].iloc[-1] / e["x"].iloc[0] - 1)
-    title = (f"Two scatter plots of annual peak-hour speed against PCU-weighted vehicle stock per "
-             f"lane-km, 2004 to 2023. Expressway stock per lane-km rose {rise:.0f} percent while "
-             f"speed stayed between {e['speed'].min():.1f} and {e['speed'].max():.1f} km/h. "
-             f"Arterial speed rose as stock per lane-km rose and fell. No volume-delay curve can "
-             f"be fitted to either.")
-    g = Fig(c, h=400, title=title)
-    g.text(24, 30, "DO MORE VEHICLES SHOW UP AS SLOWER ROADS?", "moo-head")
-    panels = [("expressway", "Expressways", 70, 300), ("arterial", "Arterial roads", 370, 600)]
-    top, bottom = 76, 320
-    for road, label, left, right in panels:
+    title = (f"Two scatter plots stacked, expressways above arterial roads, of annual peak-hour "
+             f"speed against PCU-weighted vehicle stock per lane-km, 2004 to 2023, with 2004 and "
+             f"2023 in red. Expressway stock per lane-km rose {rise:.0f} percent while speed "
+             f"stayed between {e['speed'].min():.1f} and {e['speed'].max():.1f} km/h. Arterial "
+             f"speed rose as stock per lane-km rose and fell. No volume-delay curve can be "
+             f"fitted to either.")
+    g = Fig(c, h=470, title=title)
+    g.text(LEFT, 28, "MORE VEHICLES, SLOWER ROADS?", "moo-head")
+    panels = [("expressway", "Expressways, km/h", 52), ("arterial", "Arterial roads, km/h", 232)]
+    left = 46
+    for road, label, y0 in panels:
         f = frames[road]
+        top, bottom = y0 + 16, y0 + 136
         x0, x1 = f["x"].min(), f["x"].max()
         pad = (x1 - x0) * 0.08
-        x = lin(x0 - pad, x1 + pad, left, right)
-        s0, s1 = math.floor(f["speed"].min() - 2), math.ceil(f["speed"].max() + 2)
+        x = lin(x0 - pad, x1 + pad, left, RIGHT)
+        s0, s1 = math.floor(f["speed"].min() - 1), math.ceil(f["speed"].max() + 1)
         y = lin(s0, s1, bottom, top)
-        g.text(left, top - 14, label, "moo-lab")
-        for t in np.linspace(s0, s1, 5):
-            g.line(left, y(t), right, y(t))
-            g.text(left - 6, y(t) + 3, f"{t:.0f}", "moo-note", "end")
+        g.text(LEFT, y0 + 4, label, "moo-lab")
+        for t in (s0, (s0 + s1) / 2, s1):
+            g.line(left, y(t), RIGHT, y(t))
+            g.text(left - 6, y(t) + 4, f"{t:.0f}", "moo-note", "end")
         pts = " ".join(f"{x(v):.1f},{y(s):.1f}" for v, s in zip(f["x"], f["speed"]))
         g.add(f'<polyline class="moo-path" points="{pts}"/>')
         for yr, v, s in zip(f.index, f["x"], f["speed"]):
             key = yr in (2004, 2023)
-            g.dot(x(v), y(s), 4 if key else 3, "moo-key" if key else "moo-mark")
+            g.dot(x(v), y(s), 4.5 if key else 3.5, "moo-key" if key else "moo-mark")
             if key:
-                g.text(x(v) + 7, y(s) + (16 if yr == 2004 else -7), str(yr), "moo-lab")
-        g.line(left, bottom, right, bottom, "moo-axis")
+                below = s >= (s0 + s1) / 2   # upper half: label below the point, else above
+                g.text(x(v) + (7 if x(v) < RIGHT - 40 else -7), y(s) + (16 if below else -8),
+                       str(yr), "moo-yr", "start" if x(v) < RIGHT - 40 else "end")
+        g.line(left, bottom, RIGHT, bottom, "moo-axis")
         g.text(left, bottom + 16, f"{x0:.0f}", "moo-note", "start")
-        g.text(right, bottom + 16, f"{x1:.0f}", "moo-note", "end")
-        g.text((left + right) / 2, bottom + 32, "vehicles per lane-km, PCU-weighted",
-               "moo-note", "middle")
-    g.text(24, 60, "km/h", "moo-note")
-    g.text(24, 376, "2024 and 2025 not shown: expressway lane-km jumps 40 percent, likely "
-           "reclassification.", "moo-note")
+        g.text((left + RIGHT) / 2, bottom + 16, "vehicles per lane-km", "moo-note", "middle")
+        g.text(RIGHT, bottom + 16, f"{x1:.0f}", "moo-note", "end")
+    g.text(LEFT, 428, "PCU-weighted. 2024 and 2025 not shown:", "moo-note")
+    g.text(LEFT, 442, "expressway lane-km jumps 40 percent,", "moo-note")
+    g.text(LEFT, 456, "likely reclassification.", "moo-note")
     return g
 
 
@@ -252,43 +266,45 @@ def fig4(c):
     band = [sens.ratio_band(rows, b)[:2] for b in betas]
     central = [next(r for r in rec if r["beta"] == b)["ratio_across_splits"] for b in betas]
     b4 = betas.index(4.0)
-    title = (f"The recovered ratio of congestion weight to cost and revenue weight, against the "
-             f"BPR exponent beta from 1 to 10, log scale. The shaded band is the full sensitivity "
-             f"sweep, the red band the central setting. Both stay above 1 at every beta. At the "
-             f"conventional beta of 4 the sweep runs from {band[b4][0]:.1f} to {band[b4][1]:.1f}.")
-    g = Fig(c, h=400, title=title)
-    left, right, top, bottom = 80, 600, 70, 320
-    x = lin(1, 10, left, right)
+    title = (f"Line chart, log scale: the recovered ratio of congestion weight to cost and "
+             f"revenue weight against the BPR exponent beta from 1 to 10. The grey band is the "
+             f"full sensitivity sweep, the red band the central setting. Both stay above the "
+             f"dashed line at 1 for every beta. At the conventional beta of 4 the sweep runs "
+             f"from {band[b4][0]:.1f} to {band[b4][1]:.1f}.")
+    g = Fig(c, h=348, title=title)
+    left, top, bottom = 40, 66, 252
+    x = lin(1, 10, left, RIGHT)
     y = lin(math.log(0.8), math.log(30), bottom, top)
     ly = lambda v: y(math.log(v))
-    g.text(24, 30, "WHAT WEIGHT ON CONGESTION DOES TODAY'S POLICY IMPLY?", "moo-head")
+    g.text(LEFT, 28, "IMPLIED WEIGHT ON CONGESTION", "moo-head")
+    g.text(LEFT, 48, "congestion / (cost + revenue)", "moo-note")
     for t in (1, 2, 5, 10, 20):
-        g.line(left, ly(t), right, ly(t))
-        g.text(left - 8, ly(t) + 3, f"{t:g}", "moo-note", "end")
+        g.line(left, ly(t), RIGHT, ly(t))
+        g.text(left - 6, ly(t) + 4, f"{t:g}", "moo-note", "end")
 
     def area(lo_hi, cls):
         upper = " ".join(f"{x(b):.1f},{ly(hi):.1f}" for b, (lo, hi) in zip(betas, lo_hi))
-        lower = " ".join(f"{x(b):.1f},{ly(lo):.1f}" for b, (lo, hi) in reversed(list(zip(betas, lo_hi))))
+        lower = " ".join(f"{x(b):.1f},{ly(lo):.1f}"
+                         for b, (lo, hi) in reversed(list(zip(betas, lo_hi))))
         g.add(f'<polygon class="{cls}" points="{upper} {lower}"/>')
 
     area(band, "moo-band")
     area(central, "moo-band-key")
-    g.line(left, ly(1), right, ly(1), "moo-ref")
-    g.text(right, ly(1) - 6, "1: congestion weighted equal to cost and revenue together",
-           "moo-note", "end")
-    g.line(x(4), top, x(4), bottom, "moo-axis")
-    g.text(x(4) + 5, top + 10, "4, the conventional value", "moo-note")
-    g.text(x(9.6), ly(band[-1][1]) + 2, "full sweep", "moo-note", "end")
-    g.text(x(9.6), ly(central[-1][1]) - 6, "central setting", "moo-lab", "end")
-    g.line(left, bottom, right, bottom, "moo-axis")
+    g.line(left, ly(1), RIGHT, ly(1), "moo-ref")
+    g.text(RIGHT, ly(1) - 6, "1: equal weight", "moo-note", "end")
+    g.line(x(4), top - 4, x(4), bottom, "moo-axis")
+    g.text(x(4) + 5, top + 8, "4: convention", "moo-note")
+    g.text(x(9.8), ly(band[-1][1]) + 18, "full sweep", "moo-note", "end")
+    g.text(x(9.8), ly(central[-1][1]) - 10, "central", "moo-lab", "end")
+    g.line(left, bottom, RIGHT, bottom, "moo-axis")
     for t in range(1, 11):
-        g.line(x(t), bottom, x(t), bottom + 4, "moo-axis")
-        g.text(x(t), bottom + 16, str(t), "moo-note", "middle")
-    g.text((left + right) / 2, bottom + 32, "BPR exponent beta, not identified by the data",
-           "moo-note", "middle")
-    g.text(24, 60, "w congestion / (w cost + w revenue)", "moo-note")
-    g.text(24, 376, "Across every cost and revenue split. Objectives scaled min-max over each "
-           "front.", "moo-note")
+        g.line(x(t), bottom, x(t), bottom + (5 if t in (1, 4, 10) else 3), "moo-axis")
+        if t in (1, 4, 10):
+            g.text(x(t), bottom + 18, str(t), "moo-note", "middle")
+    g.text(LEFT, bottom + 40, "BPR exponent beta, which the data", "moo-note")
+    g.text(LEFT, bottom + 54, "do not identify", "moo-note")
+    g.text(LEFT, bottom + 74, "Across every cost and revenue split,", "moo-note")
+    g.text(LEFT, bottom + 88, "objectives scaled min-max per front.", "moo-note")
     return g
 
 

@@ -1,104 +1,101 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" role="img" aria-labelledby="moo-fig3d-t">
-<title id="moo-fig3d-t">Two scatter plots of annual peak-hour speed against PCU-weighted vehicle stock per lane-km, 2004 to 2023. Expressway stock per lane-km rose 17 percent while speed stayed between 59.0 and 64.1 km/h. Arterial speed rose as stock per lane-km rose and fell. No volume-delay curve can be fitted to either.</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 470" width="320" height="470" role="img" aria-labelledby="moo-fig3d-t">
+<title id="moo-fig3d-t">Two scatter plots stacked, expressways above arterial roads, of annual peak-hour speed against PCU-weighted vehicle stock per lane-km, 2004 to 2023, with 2004 and 2023 in red. Expressway stock per lane-km rose 17 percent while speed stayed between 59.0 and 64.1 km/h. Arterial speed rose as stock per lane-km rose and fell. No volume-delay curve can be fitted to either.</title>
 <defs><linearGradient id="moo-fig3d-bench" x1="0" y1="0" x2="0.6" y2="1"><stop class="moo-s1" offset="0"/><stop class="moo-s2" offset="1"/></linearGradient></defs>
 <style>
   .moo-s1 { stop-color: #2F3539; } .moo-s2 { stop-color: #1C2023; }
   .moo-bg { fill: url(#moo-fig3d-bench); }
-  .moo-grid { stroke: #B8C0C4; stroke-opacity: .22; stroke-width: 1; }
-  .moo-axis { stroke: #B8C0C4; stroke-opacity: .6; stroke-width: 1; }
-  .moo-ref { stroke: #EEF1F2; stroke-opacity: .7; stroke-width: 1; stroke-dasharray: 3 3; }
+  .moo-grid { stroke: #B8C0C4; stroke-opacity: .25; stroke-width: 1; }
+  .moo-axis { stroke: #B8C0C4; stroke-opacity: .7; stroke-width: 1.25; }
+  .moo-ref { stroke: #EEF1F2; stroke-opacity: .75; stroke-width: 1.5; stroke-dasharray: 4 3; }
   .moo-zone { fill: #42484C; }
-  .moo-zone2 { fill: #555B5E; }
+  .moo-zone2 { fill: #595E62; }
   .moo-mark { fill: #B8C0C4; }
-  .moo-mark-o { fill: none; stroke: #B8C0C4; stroke-width: 1.5; }
+  .moo-mark-o { fill: none; stroke: #B8C0C4; stroke-width: 2; }
   .moo-key { fill: #E8806E; }
-  .moo-whisk { stroke: #B8C0C4; stroke-width: 2; stroke-linecap: round; }
-  .moo-whisk-key { stroke: #E8806E; stroke-width: 2; stroke-linecap: round; }
-  .moo-path { fill: none; stroke: #B8C0C4; stroke-opacity: .5; stroke-width: 1.5; }
-  .moo-band { fill: #4E5357; }
-  .moo-band-key { fill: #E8806E; fill-opacity: .55; }
-  .moo-lab { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 11px; fill: #EEF1F2; }
-  .moo-note { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 10px; fill: #B8C0C4; }
-  .moo-head { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 11px; letter-spacing: .08em; fill: #EEF1F2; }
+  .moo-whisk { stroke: #B8C0C4; stroke-width: 2.5; stroke-linecap: round; }
+  .moo-whisk-key { stroke: #E8806E; stroke-width: 2.5; stroke-linecap: round; }
+  .moo-path { fill: none; stroke: #B8C0C4; stroke-opacity: .55; stroke-width: 2;
+              stroke-linejoin: round; }
+  .moo-band { fill: #51575A; }
+  .moo-band-key { fill: #E8806E; fill-opacity: .6; }
+  .moo-lab { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12px; fill: #EEF1F2; }
+  .moo-note { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 11px; fill: #B8C0C4; }
+  .moo-yr { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12px; fill: #EEF1F2; paint-order: stroke;
+            stroke: #2F3539; stroke-width: 4px; stroke-linejoin: round; }
+  .moo-head { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12px; font-weight: 500; letter-spacing: .06em;
+              fill: #EEF1F2; }
 </style>
-<rect class="moo-bg" width="640" height="400"/>
-<text class="moo-head" x="24.0" y="30.0" text-anchor="start">DO MORE VEHICLES SHOW UP AS SLOWER ROADS?</text>
-<text class="moo-lab" x="70.0" y="62.0" text-anchor="start">Expressways</text>
-<line class="moo-grid" x1="70.0" y1="320.0" x2="300.0" y2="320.0"/>
-<text class="moo-note" x="64.0" y="323.0" text-anchor="end">57</text>
-<line class="moo-grid" x1="70.0" y1="259.0" x2="300.0" y2="259.0"/>
-<text class="moo-note" x="64.0" y="262.0" text-anchor="end">60</text>
-<line class="moo-grid" x1="70.0" y1="198.0" x2="300.0" y2="198.0"/>
-<text class="moo-note" x="64.0" y="201.0" text-anchor="end">62</text>
-<line class="moo-grid" x1="70.0" y1="137.0" x2="300.0" y2="137.0"/>
-<text class="moo-note" x="64.0" y="140.0" text-anchor="end">64</text>
-<line class="moo-grid" x1="70.0" y1="76.0" x2="300.0" y2="76.0"/>
-<text class="moo-note" x="64.0" y="79.0" text-anchor="end">67</text>
-<polyline class="moo-path" points="85.9,180.9 114.9,173.6 159.4,207.8 201.6,188.2 184.7,166.3 225.1,198.0 253.3,190.7 267.1,185.8 284.1,171.2 254.7,212.6 253.5,146.8 241.8,200.4 220.2,210.2 215.4,241.9 221.0,222.4 220.3,251.7 222.2,149.2 237.1,173.6 239.6,246.8 241.7,271.2"/>
-<circle class="moo-key" cx="85.9" cy="180.9" r="4"/>
-<text class="moo-lab" x="92.9" y="196.9" text-anchor="start">2004</text>
-<circle class="moo-mark" cx="114.9" cy="173.6" r="3"/>
-<circle class="moo-mark" cx="159.4" cy="207.8" r="3"/>
-<circle class="moo-mark" cx="201.6" cy="188.2" r="3"/>
-<circle class="moo-mark" cx="184.7" cy="166.3" r="3"/>
-<circle class="moo-mark" cx="225.1" cy="198.0" r="3"/>
-<circle class="moo-mark" cx="253.3" cy="190.7" r="3"/>
-<circle class="moo-mark" cx="267.1" cy="185.8" r="3"/>
-<circle class="moo-mark" cx="284.1" cy="171.2" r="3"/>
-<circle class="moo-mark" cx="254.7" cy="212.6" r="3"/>
-<circle class="moo-mark" cx="253.5" cy="146.8" r="3"/>
-<circle class="moo-mark" cx="241.8" cy="200.4" r="3"/>
-<circle class="moo-mark" cx="220.2" cy="210.2" r="3"/>
-<circle class="moo-mark" cx="215.4" cy="241.9" r="3"/>
-<circle class="moo-mark" cx="221.0" cy="222.4" r="3"/>
-<circle class="moo-mark" cx="220.3" cy="251.7" r="3"/>
-<circle class="moo-mark" cx="222.2" cy="149.2" r="3"/>
-<circle class="moo-mark" cx="237.1" cy="173.6" r="3"/>
-<circle class="moo-mark" cx="239.6" cy="246.8" r="3"/>
-<circle class="moo-key" cx="241.7" cy="271.2" r="4"/>
-<text class="moo-lab" x="248.7" y="264.2" text-anchor="start">2023</text>
-<line class="moo-axis" x1="70.0" y1="320.0" x2="300.0" y2="320.0"/>
-<text class="moo-note" x="70.0" y="336.0" text-anchor="start">794</text>
-<text class="moo-note" x="300.0" y="336.0" text-anchor="end">966</text>
-<text class="moo-note" x="185.0" y="352.0" text-anchor="middle">vehicles per lane-km, PCU-weighted</text>
-<text class="moo-lab" x="370.0" y="62.0" text-anchor="start">Arterial roads</text>
-<line class="moo-grid" x1="370.0" y1="320.0" x2="600.0" y2="320.0"/>
-<text class="moo-note" x="364.0" y="323.0" text-anchor="end">22</text>
-<line class="moo-grid" x1="370.0" y1="259.0" x2="600.0" y2="259.0"/>
-<text class="moo-note" x="364.0" y="262.0" text-anchor="end">25</text>
-<line class="moo-grid" x1="370.0" y1="198.0" x2="600.0" y2="198.0"/>
-<text class="moo-note" x="364.0" y="201.0" text-anchor="end">28</text>
-<line class="moo-grid" x1="370.0" y1="137.0" x2="600.0" y2="137.0"/>
-<text class="moo-note" x="364.0" y="140.0" text-anchor="end">31</text>
-<line class="moo-grid" x1="370.0" y1="76.0" x2="600.0" y2="76.0"/>
-<text class="moo-note" x="364.0" y="79.0" text-anchor="end">34</text>
-<polyline class="moo-path" points="385.9,263.1 408.0,214.3 439.3,216.3 478.8,220.4 526.1,224.4 561.0,200.0 584.1,198.0 567.6,187.8 573.9,185.8 564.1,179.7 549.1,179.7 538.6,169.5 523.4,149.2 518.6,157.3 499.3,169.5 483.7,167.5 482.0,137.0 494.3,116.7 493.8,157.3 492.9,137.0"/>
-<circle class="moo-key" cx="385.9" cy="263.1" r="4"/>
-<text class="moo-lab" x="392.9" y="279.1" text-anchor="start">2004</text>
-<circle class="moo-mark" cx="408.0" cy="214.3" r="3"/>
-<circle class="moo-mark" cx="439.3" cy="216.3" r="3"/>
-<circle class="moo-mark" cx="478.8" cy="220.4" r="3"/>
-<circle class="moo-mark" cx="526.1" cy="224.4" r="3"/>
-<circle class="moo-mark" cx="561.0" cy="200.0" r="3"/>
-<circle class="moo-mark" cx="584.1" cy="198.0" r="3"/>
-<circle class="moo-mark" cx="567.6" cy="187.8" r="3"/>
-<circle class="moo-mark" cx="573.9" cy="185.8" r="3"/>
-<circle class="moo-mark" cx="564.1" cy="179.7" r="3"/>
-<circle class="moo-mark" cx="549.1" cy="179.7" r="3"/>
-<circle class="moo-mark" cx="538.6" cy="169.5" r="3"/>
-<circle class="moo-mark" cx="523.4" cy="149.2" r="3"/>
-<circle class="moo-mark" cx="518.6" cy="157.3" r="3"/>
-<circle class="moo-mark" cx="499.3" cy="169.5" r="3"/>
-<circle class="moo-mark" cx="483.7" cy="167.5" r="3"/>
-<circle class="moo-mark" cx="482.0" cy="137.0" r="3"/>
-<circle class="moo-mark" cx="494.3" cy="116.7" r="3"/>
-<circle class="moo-mark" cx="493.8" cy="157.3" r="3"/>
-<circle class="moo-key" cx="492.9" cy="137.0" r="4"/>
-<text class="moo-lab" x="499.9" y="130.0" text-anchor="start">2023</text>
-<line class="moo-axis" x1="370.0" y1="320.0" x2="600.0" y2="320.0"/>
-<text class="moo-note" x="370.0" y="336.0" text-anchor="start">270</text>
-<text class="moo-note" x="600.0" y="336.0" text-anchor="end">339</text>
-<text class="moo-note" x="485.0" y="352.0" text-anchor="middle">vehicles per lane-km, PCU-weighted</text>
-<text class="moo-note" x="24.0" y="60.0" text-anchor="start">km/h</text>
-<text class="moo-note" x="24.0" y="376.0" text-anchor="start">2024 and 2025 not shown: expressway lane-km jumps 40 percent, likely reclassification.</text>
+<rect class="moo-bg" width="320" height="470"/>
+<text class="moo-head" x="16.0" y="28.0" text-anchor="start">MORE VEHICLES, SLOWER ROADS?</text>
+<text class="moo-lab" x="16.0" y="56.0" text-anchor="start">Expressways, km/h</text>
+<line class="moo-grid" x1="46.0" y1="188.0" x2="304.0" y2="188.0"/>
+<text class="moo-note" x="40.0" y="192.0" text-anchor="end">58</text>
+<line class="moo-grid" x1="46.0" y1="128.0" x2="304.0" y2="128.0"/>
+<text class="moo-note" x="40.0" y="132.0" text-anchor="end">62</text>
+<line class="moo-grid" x1="46.0" y1="68.0" x2="304.0" y2="68.0"/>
+<text class="moo-note" x="40.0" y="72.0" text-anchor="end">66</text>
+<polyline class="moo-path" points="63.8,117.5 96.4,113.0 146.3,134.0 193.6,122.0 174.7,108.5 220.0,128.0 251.6,123.5 267.1,120.5 286.2,111.5 253.2,137.0 251.8,96.5 238.8,129.5 214.5,135.5 209.1,155.0 215.3,143.0 214.6,161.0 216.8,98.0 233.4,113.0 236.3,158.0 238.6,173.0"/>
+<circle class="moo-key" cx="63.8" cy="117.5" r="4.5"/>
+<text class="moo-yr" x="70.8" y="133.5" text-anchor="start">2004</text>
+<circle class="moo-mark" cx="96.4" cy="113.0" r="3.5"/>
+<circle class="moo-mark" cx="146.3" cy="134.0" r="3.5"/>
+<circle class="moo-mark" cx="193.6" cy="122.0" r="3.5"/>
+<circle class="moo-mark" cx="174.7" cy="108.5" r="3.5"/>
+<circle class="moo-mark" cx="220.0" cy="128.0" r="3.5"/>
+<circle class="moo-mark" cx="251.6" cy="123.5" r="3.5"/>
+<circle class="moo-mark" cx="267.1" cy="120.5" r="3.5"/>
+<circle class="moo-mark" cx="286.2" cy="111.5" r="3.5"/>
+<circle class="moo-mark" cx="253.2" cy="137.0" r="3.5"/>
+<circle class="moo-mark" cx="251.8" cy="96.5" r="3.5"/>
+<circle class="moo-mark" cx="238.8" cy="129.5" r="3.5"/>
+<circle class="moo-mark" cx="214.5" cy="135.5" r="3.5"/>
+<circle class="moo-mark" cx="209.1" cy="155.0" r="3.5"/>
+<circle class="moo-mark" cx="215.3" cy="143.0" r="3.5"/>
+<circle class="moo-mark" cx="214.6" cy="161.0" r="3.5"/>
+<circle class="moo-mark" cx="216.8" cy="98.0" r="3.5"/>
+<circle class="moo-mark" cx="233.4" cy="113.0" r="3.5"/>
+<circle class="moo-mark" cx="236.3" cy="158.0" r="3.5"/>
+<circle class="moo-key" cx="238.6" cy="173.0" r="4.5"/>
+<text class="moo-yr" x="245.6" y="165.0" text-anchor="start">2023</text>
+<line class="moo-axis" x1="46.0" y1="188.0" x2="304.0" y2="188.0"/>
+<text class="moo-note" x="46.0" y="204.0" text-anchor="start">794</text>
+<text class="moo-note" x="175.0" y="204.0" text-anchor="middle">vehicles per lane-km</text>
+<text class="moo-note" x="304.0" y="204.0" text-anchor="end">966</text>
+<text class="moo-lab" x="16.0" y="236.0" text-anchor="start">Arterial roads, km/h</text>
+<line class="moo-grid" x1="46.0" y1="368.0" x2="304.0" y2="368.0"/>
+<text class="moo-note" x="40.0" y="372.0" text-anchor="end">23</text>
+<line class="moo-grid" x1="46.0" y1="308.0" x2="304.0" y2="308.0"/>
+<text class="moo-note" x="40.0" y="312.0" text-anchor="end">28</text>
+<line class="moo-grid" x1="46.0" y1="248.0" x2="304.0" y2="248.0"/>
+<text class="moo-note" x="40.0" y="252.0" text-anchor="end">33</text>
+<polyline class="moo-path" points="63.8,346.4 88.7,317.6 123.7,318.8 168.1,321.2 221.1,323.6 260.3,309.2 286.2,308.0 267.6,302.0 274.7,300.8 263.7,297.2 246.9,297.2 235.2,291.2 218.0,279.2 212.7,284.0 191.1,291.2 173.6,290.0 171.6,272.0 185.4,260.0 184.9,284.0 183.9,272.0"/>
+<circle class="moo-key" cx="63.8" cy="346.4" r="4.5"/>
+<text class="moo-yr" x="70.8" y="338.4" text-anchor="start">2004</text>
+<circle class="moo-mark" cx="88.7" cy="317.6" r="3.5"/>
+<circle class="moo-mark" cx="123.7" cy="318.8" r="3.5"/>
+<circle class="moo-mark" cx="168.1" cy="321.2" r="3.5"/>
+<circle class="moo-mark" cx="221.1" cy="323.6" r="3.5"/>
+<circle class="moo-mark" cx="260.3" cy="309.2" r="3.5"/>
+<circle class="moo-mark" cx="286.2" cy="308.0" r="3.5"/>
+<circle class="moo-mark" cx="267.6" cy="302.0" r="3.5"/>
+<circle class="moo-mark" cx="274.7" cy="300.8" r="3.5"/>
+<circle class="moo-mark" cx="263.7" cy="297.2" r="3.5"/>
+<circle class="moo-mark" cx="246.9" cy="297.2" r="3.5"/>
+<circle class="moo-mark" cx="235.2" cy="291.2" r="3.5"/>
+<circle class="moo-mark" cx="218.0" cy="279.2" r="3.5"/>
+<circle class="moo-mark" cx="212.7" cy="284.0" r="3.5"/>
+<circle class="moo-mark" cx="191.1" cy="291.2" r="3.5"/>
+<circle class="moo-mark" cx="173.6" cy="290.0" r="3.5"/>
+<circle class="moo-mark" cx="171.6" cy="272.0" r="3.5"/>
+<circle class="moo-mark" cx="185.4" cy="260.0" r="3.5"/>
+<circle class="moo-mark" cx="184.9" cy="284.0" r="3.5"/>
+<circle class="moo-key" cx="183.9" cy="272.0" r="4.5"/>
+<text class="moo-yr" x="190.9" y="288.0" text-anchor="start">2023</text>
+<line class="moo-axis" x1="46.0" y1="368.0" x2="304.0" y2="368.0"/>
+<text class="moo-note" x="46.0" y="384.0" text-anchor="start">270</text>
+<text class="moo-note" x="175.0" y="384.0" text-anchor="middle">vehicles per lane-km</text>
+<text class="moo-note" x="304.0" y="384.0" text-anchor="end">339</text>
+<text class="moo-note" x="16.0" y="428.0" text-anchor="start">PCU-weighted. 2024 and 2025 not shown:</text>
+<text class="moo-note" x="16.0" y="442.0" text-anchor="start">expressway lane-km jumps 40 percent,</text>
+<text class="moo-note" x="16.0" y="456.0" text-anchor="start">likely reclassification.</text>
 </svg>

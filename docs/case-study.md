@@ -100,4 +100,7 @@ From the assumptions register. The full wording is there.
   dominated.
 - The recovered ratio is above 1 at every beta and every swept setting, so congestion is weighted
   more than cost and revenue together. Its size is not pinned: 1.3 to 4.7 at beta 4. Stage 14.
+- The recovered ratio's size depends on the assumed upper bound on growth rates, which the sweep
+  did not vary. At beta 4 it runs from 1.14 with a 1 percent bound to 2.67 with 5 percent. It
+  stays above 1 across those bounds. F-09.
 
